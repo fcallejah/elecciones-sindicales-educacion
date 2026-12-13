@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ee">
   <title>Elecciones docentes · Andalucía 2026</title>
-  <link rel="icon" type="image/svg+xml" href="assets/identidad.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="assets/identidad.svg?v=4">
   <script>
     const themeKey = "resultados-docentes-theme";
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -57,6 +57,7 @@
     .admin{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #dce8da;border-radius:8px;padding:9px 18px;font-size:12px;font-weight:750;text-align:left}.admin img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;flex:none}
     .meeting{height:52px;margin:12px auto;background:#d4e5d5;border:1px solid #c4dbca;border-radius:14px;max-width:390px;display:grid;place-items:center;color:#5a806a;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800}
     .unions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.union{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;border:1px solid #dce8da;background:white;border-radius:7px;padding:8px 10px}.union img{width:30px;height:30px;object-fit:contain;object-position:center;background:#fff;border-radius:4px;flex:none}
+    .pactometer{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.pactometer h3{margin:0 0 8px;font-size:19px;letter-spacing:-.03em}.pactometer p{max-width:780px}.pact-options{border:0;padding:0;margin:18px 0}.pact-options legend{font-size:13px;font-weight:750;margin-bottom:10px}.pact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}.pact-choice{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:13px}.pact-choice input{width:18px;height:18px;flex:none;accent-color:#176344}.pact-choice input:focus-visible{outline:3px solid #d69a20;outline-offset:3px}.pact-choice span{display:block}.pact-choice small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.pact-result{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f4f8f2}.pact-result output{display:block;margin:5px 0;font-size:clamp(17px,4.8vw,22px);font-weight:800}.pact-bar{height:12px;overflow:hidden;border-radius:4px;background:#dce7dc}.pact-bar span{display:block;height:100%;width:0;background:#176344;border-radius:4px}.pact-note{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.6}.pactometer details{max-width:780px}.pactometer details p{font-size:12px;line-height:1.65;color:var(--muted)}.pactometer details a{color:var(--green);text-underline-offset:3px}
     .small-note{font-size:11px;line-height:1.65;color:#7a8a7f;margin:16px 0 0}.context-list{margin:22px 0 0;padding:0;list-style:none}.context-list li{padding:13px 0;border-top:1px solid #edf1ec;display:flex;gap:12px}.number{font-size:11px;color:#4e9473;font-weight:800;padding-top:2px}.context-list strong{display:block;font-size:13px}.context-list p{font-size:12px;color:#77867c;line-height:1.55;margin:5px 0 0}
     details{margin-top:20px}summary{cursor:pointer;font-size:14px;font-weight:750;color:#315b4a}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid #edf1ec}th{color:#73867a;font-size:11px}td:not(:first-child),th:not(:first-child){text-align:right}.table-scroll{overflow:auto}
     .sources{margin-top:20px;font-size:12px;color:#6b7c71;line-height:1.75}.sources a{color:#187253;text-underline-offset:3px}.sources p{margin:6px 0}
@@ -80,6 +81,7 @@
     [data-theme="dark"] .axis,[data-theme="dark"] th{color:#bccdc0}[data-theme="dark"] .bar:not(.previous):not(.zero):not(.unknown){box-shadow:0 0 0 1px #ffffff77}
     [data-theme="dark"] .chart-foot,[data-theme="dark"] .context-list li,[data-theme="dark"] th,[data-theme="dark"] td,[data-theme="dark"] footer{border-color:#3a5146}
     [data-theme="dark"] .table-scene{background:#263b2f;border-color:#466352}[data-theme="dark"] .admin,[data-theme="dark"] .union{background:#fff;border-color:#dce8da;color:#142d2a}[data-theme="dark"] .meeting{background:#375b45;border-color:#55715e;color:#e3f2e5}
+    [data-theme="dark"] .pact-result{background:#263b2f}[data-theme="dark"] .pact-bar{background:#40584a}[data-theme="dark"] .pact-bar span{background:#80d2a6}[data-theme="dark"] .pact-choice input{accent-color:#80d2a6}[data-theme="dark"] .pactometer details a{color:#93ddb0}
     [data-theme="dark"] summary,[data-theme="dark"] .sources a,[data-theme="dark"] .dialog-content a{color:#93ddb0}
     [data-theme="dark"] .dialog-contacts .affiliate{background:#65c590;color:#10271b}
     [data-theme="dark"] .dialog-socials a{border-color:#658673;color:#d4ead4}[data-theme="dark"] .dialog-socials a:hover{background:#3a5946}
@@ -94,13 +96,13 @@
 <body>
   <header class="top">
     <div class="wrap nav">
-      <a class="brand" href="#inicio"><img class="brandmark" src="assets/identidad.svg?v=3" alt=""> Elecciones<span style="color:#6b987e">docentes</span></a>
+      <a class="brand" href="#inicio"><img class="brandmark" src="assets/identidad.svg?v=4" alt=""> Elecciones<span style="color:#6b987e">docentes</span></a>
       <nav class="navright" aria-label="Navegación principal"><a href="#resultados">Resultados</a><a href="#mesa">Mesa sectorial</a><a href="#fuentes">Fuentes</a><span class="badge">ANDALUCÍA · 2026</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><svg class="moon-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="sun-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button></nav>
     </div>
   </header>
   <main class="wrap" id="inicio">
     <section class="hero" aria-labelledby="title">
-      <div><h1 id="title">Elecciones docentes<br>en Andalucía</h1><p class="lede">Representación sindical en la educación pública: 2026 y 2022.</p></div>
+      <div><h1 id="title">Elecciones docentes<br>en Andalucía</h1><p class="lede">Elecciones sindicales del personal docente no universitario de la enseñanza pública. Resultados de 2026 y 2022.</p></div>
       <div class="hero-note"><span class="status-strip"><span class="status-dot" aria-hidden="true"></span>Resultados provisionales</span><strong>3 de diciembre de 2026</strong>Pendientes de confirmación oficial.</div>
     </section>
     <section class="metrics" aria-label="Cifras destacadas">
@@ -140,6 +142,26 @@
         <p class="sub">Esquema orientativo de los participantes indicados en la información facilitada. No representa el número de puestos ni su distribución.</p>
         <div class="table-scene"><div class="admin"><img src="assets/junta-andalucia.png" alt="">Consejería de Educación</div><div class="meeting">Mesa de negociación</div><div class="unions"><span class="union"><img src="assets/sindicatos/csif.png" alt="">CSIF</span><span class="union"><img src="assets/sindicatos/anpe-centrado.png" alt="">ANPE</span><span class="union"><img src="assets/sindicatos/ustea.png" alt="">USTEA</span><span class="union"><img src="assets/sindicatos/ccoo.png" alt="">CCOO</span><span class="union"><img src="assets/sindicatos/ugt.png" alt="">UGT</span></div></div>
         <p class="small-note">La presencia en la mesa y sus fundamentos legales deben verificarse con la composición oficial; no se infieren únicamente del porcentaje mostrado. <a href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/areas/comunicacion-social/identidad-corporat-jda/paginas/guia-basica-id-corporativa.html" target="_blank" rel="noopener noreferrer">Identidad gráfica de la Junta ↗</a>.</p>
+        <div class="pactometer">
+          <h3>Explora combinaciones</h3>
+          <p class="sub">Suma ilustrativa de delegados de 2026 entre los cinco sindicatos del esquema anterior. La composición actual de la mesa está pendiente de confirmación oficial.</p>
+          <fieldset class="pact-options"><legend>Selecciona sindicatos</legend><div class="pact-list" id="pact-list"></div></fieldset>
+          <div class="pact-result">
+            <span>Delegados seleccionados entre estos cinco</span>
+            <output id="pact-result" aria-live="polite" aria-atomic="true"></output>
+            <div class="pact-bar" aria-hidden="true"><span id="pact-bar"></span></div>
+            <p class="pact-note"><strong>Solo una comparación aritmética.</strong> Excluye a los demás sindicatos: no es porcentaje de negociación, voto en la mesa ni predicción de un acuerdo.</p>
+          </div>
+          <p class="pact-note"><span id="pact-denominator"></span> Recuento provisional de <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE ↗</a>, pendiente de confirmación oficial; otras fuentes ofrecen cifras distintas.</p>
+          <details>
+            <summary>Qué dicen las normas y qué falta por confirmar</summary>
+            <p>La legitimación para participar no depende solo del 10 % del sector: también cuenta la mayor representatividad sindical en otros ámbitos (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a33" target="_blank" rel="noopener noreferrer">TREBEP, art. 33 ↗</a>; <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-16660#asexto" target="_blank" rel="noopener noreferrer">LOLS, arts. 6 y 7 ↗</a>).</p>
+            <p>Para constituir válidamente la mesa, los sindicatos legitimados presentes deben representar al menos la mayoría absoluta de los órganos unitarios del ámbito. La ley fija un máximo de 15 miembros por cada parte, no que esta mesa tenga 15 (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a35" target="_blank" rel="noopener noreferrer">TREBEP, art. 35 ↗</a>; <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-16066#a8-5" target="_blank" rel="noopener noreferrer">Ley andaluza 5/2023, art. 83 ↗</a>).</p>
+            <p>No hemos confirmado la composición vigente, el reparto de puestos ni las reglas de votación o de mayoría aplicables a esta mesa. Los acuerdos requieren además la participación de la Administración y, según su contenido, aprobación formal o tramitación posterior (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a38" target="_blank" rel="noopener noreferrer">TREBEP, art. 38 ↗</a>). La revisión de la composición sigue sus propios plazos y acreditaciones (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-16066#a8-6" target="_blank" rel="noopener noreferrer">Ley andaluza, art. 84 ↗</a>).</p>
+            <p>Un <a href="https://www.juntadeandalucia.es/boja/2025/203/16" target="_blank" rel="noopener noreferrer">acuerdo publicado en 2025 ↗</a> fue firmado por la Administración, CSIF, ANPE y UGT; no acredita el reparto actual de la mesa.</p>
+          </details>
+          <noscript><p class="pact-note">Activa JavaScript para seleccionar sindicatos y calcular la suma.</p></noscript>
+        </div>
       </section>
       <section class="card" aria-labelledby="context-title">
         <div class="kicker">03 / Para entender los datos</div><h2 id="context-title">El contexto importa</h2>
@@ -153,6 +175,7 @@
     <section class="card" id="fuentes" style="margin-top:20px" aria-labelledby="sources-title">
       <div class="kicker">Metodología y fuentes</div><h2 id="sources-title">Los números detrás de la gráfica</h2>
       <p class="sub">Recuentos provisionales de ANPE; el reparto de 2026 coincide con el resumen de CGT-A. Pendientes de confirmación oficial.</p>
+      <p class="sources">Ámbito electoral: <a href="https://www.juntadeandalucia.es/educacion/portales/documents/1197071/6493508/INSTRUCCIO%C2%BFN%20ELECCIONES%20SINDICALES%202026.pdf/6a91eb29-7f0d-a2df-c7ec-752b8933d10c?version=1.0" target="_blank" rel="noopener noreferrer">instrucción de la Junta de Andalucía (PDF) ↗</a>.</p>
       <details><summary>Ver tabla y notas</summary><div class="table-scroll"><table><thead><tr><th>Sindicato</th><th>2022</th><th>2026</th><th>% 2026</th><th>Variación</th></tr></thead><tbody id="table-body"></tbody></table></div><p class="small-note">El desglose de «Otros» de ANPE permite atribuir en 2022 siete representantes a DxP en Almería y tres a SIEP en Córdoba; USO figura con cero en Sevilla. El cero de CELE en 2022 refleja que el sindicato se constituyó en 2026. Para SIEP y USO no consta el dato de 2026; para SADIA y CSTA, el de 2022.</p></details>
       <div class="sources"><p><strong>Fuentes:</strong> <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026, delegados (PDF) ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022, delegados (PDF) ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026, votos ↗</a> · <a href="https://educacion.ustea.org/datos-y-resultados-de-las-elecciones-sindicales-docentes-en-la-educacion-publica-andalucia-y-resto-del-estado/" target="_blank" rel="noopener noreferrer">USTEA 2022, votos y participación ↗</a> · <a href="https://educacion.ustea.org/wp-content/uploads/2022/12/datosprovinciales-1.pdf" target="_blank" rel="noopener noreferrer">USTEA 2022, provincias (PDF) ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">Constitución de CELE (BOJA) ↗</a>.</p><p>Los subtotales de 2026 se calculan solo con los votos provinciales disponibles de CGT-A. El desglose de USTEA para 2022 incluye solo candidaturas con representación en cada provincia. En Granada 2022, ANPE atribuye 19 delegados a CSIF y 3 a UGT; USTEA recoge 18 y 4. Aquí se muestran los delegados de ANPE y los votos de USTEA, sin ocultar esa discrepancia. Los iconos proceden de las páginas o perfiles enlazados; los colores se inspiran en ellos y se ajustan para mejorar el contraste. El logotipo de APIA procede de la imagen facilitada; su web no estaba accesible para contrastarla.</p><p>STEs-i publica otro recuento provisional con 97 representantes para ANPE y 39 para CCOO: <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">resumen estatal (PDF) ↗</a>.</p></div>
     </section>
@@ -281,6 +304,24 @@
       USO: { old: [null, null, null, null, null, null, null, 0] }
     };
     const formatPct = value => value.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+    const pactNames = ["CSIF", "ANPE", "USTEA", "CCOO", "UGT"];
+    const pactUnions = pactNames.map(name => election.unions.find(item => item.name === name));
+    const pactTotal = pactUnions.reduce((total, item) => total + item.current, 0);
+    document.getElementById("pact-denominator").textContent = `Estos cinco suman ${formatNumber(pactTotal)} de los ${formatNumber(election.total2026)} delegados; quedan fuera ${formatNumber(election.total2026 - pactTotal)} de otros sindicatos.`;
+    const pactList = document.getElementById("pact-list");
+    pactUnions.forEach(item => {
+      const label = document.createElement("label");
+      label.className = "pact-choice";
+      label.innerHTML = `<input type="checkbox" value="${item.name}"><span><strong>${item.name}</strong><small>${formatNumber(item.current)} delegados · ${formatPct(pct(item.current, pactTotal))} de los cinco</small></span>`;
+      pactList.appendChild(label);
+    });
+    const updatePact = () => {
+      const selected = pactUnions.reduce((total, item) => total + (pactList.querySelector(`input[value="${item.name}"]`).checked ? item.current : 0), 0);
+      document.getElementById("pact-result").textContent = `${formatNumber(selected)} de ${formatNumber(pactTotal)} · ${formatPct(pct(selected, pactTotal))}`;
+      document.getElementById("pact-bar").style.width = `${pct(selected, pactTotal)}%`;
+    };
+    pactList.addEventListener("change", updatePact);
+    updatePact();
     const difference = item => item.old === null || item.current === null ? "—" : (item.current - item.old > 0 ? "+" : "") + (item.current - item.old);
     const rows = document.getElementById("rows");
     const table = document.getElementById("table-body");

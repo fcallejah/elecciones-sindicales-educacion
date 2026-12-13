@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#176344"/>
   <path d="M7 25c8-3 15-2 23 3v27c-7-5-15-6-23-3zM34 28c8-5 15-6 23-3v27c-8-3-16-2-23 3z" fill="#fff9e8"/>
-  <g transform="rotate(45 32 22)" stroke="#176344" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 5h20v34H22z" fill="#fff9e8"/>
-    <path d="m27 20 4 4 7-9" transform="rotate(-45 32 20)" fill="none"/>
+  <clipPath id="paper-clip"><path d="M0 0h64v36H0z"/></clipPath>
+  <g clip-path="url(#paper-clip)">
+    <g transform="rotate(45 32 22)" stroke="#176344" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 5h20v34H22z" fill="#fff9e8"/>
+      <path d="m27 20 4 4 7-9" transform="rotate(-45 32 20)" fill="none"/>
+    </g>
   </g>
   <path d="M14 36h36" fill="none" stroke="#176344" stroke-linecap="round" stroke-width="3"/>
 </svg>
