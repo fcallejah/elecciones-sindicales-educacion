@@ -304,15 +304,14 @@
       button.innerHTML = `<img src="assets/sindicatos/${item.icon}" alt="">${item.name}`;
       pactList.appendChild(button);
       const segment = document.createElement("span");
+      segment.className = "selected";
       segment.style.width = `${pct(item.current, pactTotal)}%`;
       segment.style.setProperty("--union-color", item.color);
-      pactBar.appendChild(segment);
       pactSegments.set(item.name, segment);
     });
     const updatePact = () => {
       const selected = pactUnions.reduce((total, item) => {
         const checked = pactList.querySelector(`button[value="${item.name}"]`).getAttribute("aria-pressed") === "true";
-        pactSegments.get(item.name).classList.toggle("selected", checked);
         return total + (checked ? item.current : 0);
       }, 0);
       document.getElementById("pact-result").textContent = `${formatNumber(selected)} de ${formatNumber(pactTotal)} · ${formatPct(pct(selected, pactTotal))}`;
@@ -320,7 +319,11 @@
     pactList.addEventListener("click", event => {
       const button = event.target.closest("button.union");
       if (!button) return;
-      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+      const selected = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(selected));
+      const segment = pactSegments.get(button.value);
+      if (selected) pactBar.appendChild(segment);
+      else segment.remove();
       updatePact();
     });
     updatePact();
