@@ -29,7 +29,7 @@
     .head{display:flex;justify-content:space-between;gap:25px;align-items:start}.kicker{color:#398168;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800}
     h2{margin:8px 0 8px;font-size:25px;letter-spacing:-.045em;line-height:1.2}.sub{color:#718078;font-size:13px;line-height:1.6;margin:0;max-width:620px}
     .toggle{border:1px solid #d9e3da;background:#f8faf7;padding:9px 12px;border-radius:9px;color:#31584a;white-space:nowrap;cursor:pointer;font-size:12px;font-weight:700}
-    .toggle:hover{background:#ebf4eb}.toggle:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d69a20;outline-offset:3px}
+    .toggle:hover{background:#ebf4eb}button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #d69a20;outline-offset:3px}
     .legend{display:flex;flex-wrap:wrap;gap:17px;align-items:center;font-size:11px;color:#697b72;margin:25px 0 24px}.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:10px;height:10px;border-radius:3px;background:#00694f}.swatch.old{background:#a9bdb0}.threshold-key{width:14px;border-top:2px dashed #bb8b40}
     .chart-scroll{overflow-x:auto;padding-top:8px}.chart{min-width:1450px}.chart-body{display:flex;gap:9px}.axis{height:240px;width:28px;flex:none;position:relative;color:#8c9a90;font-size:10px}.axis span{position:absolute;right:0;transform:translateY(-50%)}.axis span:nth-child(1){top:0}.axis span:nth-child(2){top:25%}.axis span:nth-child(3){top:50%}.axis span:nth-child(4){top:75%}.axis span:nth-child(5){top:100%}
     .rows{display:flex;flex:1;background:repeating-linear-gradient(to top,#e9efe9 0,#e9efe9 1px,transparent 1px,transparent 25%);background-size:100% 240px;background-repeat:no-repeat;position:relative}.rows:before{content:"";position:absolute;top:180px;left:0;right:0;border-top:1px dashed #bb8b40;pointer-events:none}
@@ -44,9 +44,11 @@
     .small-note{font-size:11px;line-height:1.65;color:#7a8a7f;margin:16px 0 0}.context-list{margin:22px 0 0;padding:0;list-style:none}.context-list li{padding:13px 0;border-top:1px solid #edf1ec;display:flex;gap:12px}.number{font-size:11px;color:#4e9473;font-weight:800;padding-top:2px}.context-list strong{display:block;font-size:13px}.context-list p{font-size:12px;color:#77867c;line-height:1.55;margin:5px 0 0}
     details{margin-top:20px}summary{cursor:pointer;font-size:14px;font-weight:750;color:#315b4a}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid #edf1ec}th{color:#73867a;font-size:11px}td:not(:first-child),th:not(:first-child){text-align:right}.table-scroll{overflow:auto}
     .sources{margin-top:20px;font-size:12px;color:#6b7c71;line-height:1.75}.sources a{color:#187253;text-underline-offset:3px}.sources p{margin:6px 0}
+    .detail-button{margin-top:8px;padding:5px 8px;border:1px solid #bad2c2;border-radius:7px;background:#f3f8f3;color:#245b46;cursor:pointer;font-size:10px;font-weight:750}.detail-button:hover{background:#e2f0e5}
+    .detail-dialog{width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);padding:24px;border:1px solid #dce4da;border-radius:18px;color:var(--ink);box-shadow:0 20px 70px #142d2a55}.detail-dialog::backdrop{background:#102b24aa}.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.dialog-head h2{margin:2px 0 8px}.dialog-close{width:42px;height:42px;flex:none;border:1px solid #d9e3da;border-radius:10px;background:#f8faf7;color:#31584a;cursor:pointer;font-size:25px;line-height:1}.dialog-close:hover{background:#ebf4eb}.dialog-content{font-size:13px;line-height:1.6}.dialog-content a{color:#187253;text-underline-offset:3px}.dialog-content table{min-width:510px}.dialog-content th,.dialog-content td{white-space:nowrap}.dialog-content p{margin:12px 0}.dialog-content .dialog-note{color:#60716b;font-size:12px}
     footer{border-top:1px solid #dfe7dd;padding:24px 0 38px;color:#87968a;font-size:11px}.footer-content{display:flex;justify-content:space-between;gap:20px}
     @media(max-width:750px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}.navright a{display:none}.hero{display:block}.hero-note{margin-top:23px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:19px}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff20}.metric strong{font-size:26px}.card{padding:20px}.head{display:block}.toggle{margin-top:16px}.columns{grid-template-columns:1fr}.legend{gap:11px}.footer-content{display:block}}
-    @media(max-width:380px){.badge{font-size:10px}}
+    @media(max-width:380px){.badge{font-size:10px}.nav{gap:8px}.brand{gap:7px;font-size:15px}}
   </style>
 </head>
 <body>
@@ -74,12 +76,12 @@
         <div class="chart-body"><div class="axis" aria-hidden="true"><span>40 %</span><span>30 %</span><span>20 %</span><span>10 %</span><span>0 %</span></div><div class="rows" id="rows"></div></div>
       </div>
       </div>
-      <p class="chart-foot">Desliza la gráfica para ver todas las candidaturas. Bajo cada barra figuran los delegados y su porcentaje; debajo, los votos conocidos. <strong>* Votos provisionales, pendientes de confirmación oficial.</strong> Los subtotales son parciales, no totales de Andalucía: incluyen únicamente las provincias indicadas (AL: Almería, CA: Cádiz, GR: Granada, HU: Huelva, JA: Jaén y SE: Sevilla). «—» indica dato no disponible; 0 indica ausencia de delegados. La línea del 10 % es orientativa y no determina por sí sola la composición de la mesa.</p>
+      <p class="chart-foot">Desliza la gráfica para ver todas las candidaturas y pulsa «Ver detalle» para consultar sus provincias y fuentes. Los votos de 2026 son subtotales parciales, no totales de Andalucía; los de 2022 son totales autonómicos de USTEA cuando están disponibles. <strong>* Votos provisionales, pendientes de confirmación oficial.</strong> «—» indica dato no disponible; 0 indica ausencia de delegados. La línea del 10 % es orientativa y no determina por sí sola la composición de la mesa.</p>
     </section>
     <section class="card" style="margin-top:20px" aria-labelledby="participation-title">
       <h2 id="participation-title">Participación</h2>
-      <p class="sub">2026: pendiente · 2022: pendiente. No hemos localizado cifras autonómicas comparables de votantes y censo para ambos años. El porcentaje de delegados no es participación ni porcentaje de votos.</p>
-      <p class="small-note">Como referencia, <a href="https://revista.anpe.es/valoracion-de-las-elecciones-sindicales-2022-23/" target="_blank" rel="noopener noreferrer">ANPE publicó un 57 % para el conjunto de los procesos estatales de 2022-2023</a>; no es un dato de Andalucía y no se compara aquí con 2026.</p>
+      <p class="sub"><strong>2022: 42,96 %</strong> · 48.891 votos emitidos de un censo de 113.802 docentes, según USTEA. <strong>2026: pendiente</strong> de una cifra autonómica verificable.</p>
+      <p class="small-note"><a href="https://educacion.ustea.org/datos-y-resultados-de-las-elecciones-sindicales-docentes-en-la-educacion-publica-andalucia-y-resto-del-estado/" target="_blank" rel="noopener noreferrer">Fuente: participación en Andalucía publicada por USTEA ↗</a>. La participación no es porcentaje de delegados ni de votos a una candidatura.</p>
     </section>
     <div class="columns">
       <section class="card" id="mesa" aria-labelledby="mesa-title">
@@ -101,9 +103,13 @@
       <div class="kicker">Metodología y fuentes</div><h2 id="sources-title">Los números detrás de la gráfica</h2>
       <p class="sub">Recuentos provisionales de ANPE; el reparto de 2026 coincide con el resumen de CGT-A. Pendientes de confirmación oficial.</p>
       <details><summary>Ver tabla y notas</summary><div class="table-scroll"><table><thead><tr><th>Sindicato</th><th>2022</th><th>2026</th><th>% 2026</th><th>Variación</th></tr></thead><tbody id="table-body"></tbody></table></div><p class="small-note">El desglose de «Otros» de ANPE permite atribuir en 2022 siete representantes a DxP en Almería y tres a SIEP en Córdoba; USO figura con cero en Sevilla. El cero de CELE en 2022 refleja que el sindicato se constituyó en 2026. Para SIEP y USO no consta el dato de 2026; para SADIA y CSTA, el de 2022.</p></details>
-      <div class="sources"><p><strong>Fuentes:</strong> <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026, desglose provincial (PDF) ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 (PDF) ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026: votos provinciales ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">Constitución de CELE (BOJA) ↗</a>.</p><p>Los votos parciales se suman exclusivamente a partir de las provincias indicadas por CGT-A; no hay cifras suficientes para calcular totales autonómicos. Otras fuentes publican cifras provinciales diferentes. Los iconos proceden de las páginas o perfiles enlazados; los colores se inspiran en ellos y se ajustan para mejorar el contraste. APIA usa un color neutro porque su imagen está pendiente de verificación.</p><p>STEs-i publica otro recuento provisional con 97 representantes para ANPE y 39 para CCOO: <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">resumen estatal (PDF) ↗</a>.</p></div>
+      <div class="sources"><p><strong>Fuentes:</strong> <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026, delegados (PDF) ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022, delegados (PDF) ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026, votos ↗</a> · <a href="https://educacion.ustea.org/datos-y-resultados-de-las-elecciones-sindicales-docentes-en-la-educacion-publica-andalucia-y-resto-del-estado/" target="_blank" rel="noopener noreferrer">USTEA 2022, votos y participación ↗</a> · <a href="https://educacion.ustea.org/wp-content/uploads/2022/12/datosprovinciales-1.pdf" target="_blank" rel="noopener noreferrer">USTEA 2022, provincias (PDF) ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">Constitución de CELE (BOJA) ↗</a>.</p><p>Los subtotales de 2026 se calculan solo con los votos provinciales disponibles de CGT-A. El desglose de USTEA para 2022 incluye solo candidaturas con representación en cada provincia. En Granada 2022, ANPE atribuye 19 delegados a CSIF y 3 a UGT; USTEA recoge 18 y 4. Aquí se muestran los delegados de ANPE y los votos de USTEA, sin ocultar esa discrepancia. Los iconos proceden de las páginas o perfiles enlazados; los colores se inspiran en ellos y se ajustan para mejorar el contraste. APIA usa un color neutro porque su imagen está pendiente de verificación.</p><p>STEs-i publica otro recuento provisional con 97 representantes para ANPE y 39 para CCOO: <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">resumen estatal (PDF) ↗</a>.</p></div>
     </section>
   </main>
+  <dialog class="detail-dialog" id="union-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-head"><div><div class="kicker">Resultados por provincia</div><h2 id="dialog-title"></h2></div><button class="dialog-close" id="dialog-close" type="button" aria-label="Cerrar detalle">×</button></div>
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
   <footer><div class="wrap footer-content"><span>ELECCIONES DOCENTES · ANDALUCÍA</span><span>Una primera ficha para entender la representación docente.</span></div></footer>
   <script>
     // Los datos se mantienen separados de la presentación para facilitar nuevas fichas.
@@ -141,10 +147,78 @@
       CELE: { AL: 91, CA: 187 },
       CSTA: { GR: 105 }
     };
+    const votes2022 = {
+      CSIF: { AL: 1425, CA: 1241, CO: 2347, GR: 2416, HU: 838, JA: 1760, MA: 1629, SE: 2435 },
+      ANPE: { AL: 949, CA: 1319, CO: 647, GR: 1102, HU: 549, JA: 1412, MA: 1183, SE: 2324 },
+      USTEA: { AL: 681, CA: 1232, CO: 739, GR: 665, HU: 614, JA: 481, MA: 866, SE: 1624 },
+      CCOO: { AL: 419, CA: 991, CO: 532, GR: 695, HU: 440, JA: 296, MA: 1221, SE: 907 },
+      ASADIÁN: { AL: 393, CA: 445, CO: 328, GR: 508, HU: 378, MA: 738, SE: 694 },
+      DxP: { AL: 863 },
+      UGT: { AL: 469, CA: 319, CO: 360, GR: 445, HU: 223, JA: 231, MA: 559, SE: 602 },
+      CGT: { CA: 502, HU: 304, MA: 373, SE: 640 },
+      APIA: { MA: 475, SE: 546 },
+      SIEP: { CO: 363 }
+    };
+    const totals2022 = { CSIF: 14091, ANPE: 9485, USTEA: 6902, CCOO: 5501, ASADIÁN: 3484, UGT: 3208, CGT: 2514, APIA: 1930, DxP: 863, SIEP: 363 };
+    const provinces = { AL: "Almería", CA: "Cádiz", CO: "Córdoba", GR: "Granada", HU: "Huelva", JA: "Jaén", MA: "Málaga", SE: "Sevilla" };
+    // Los guiones de ANPE se conservan como null, no como ceros.
+    const provincialDelegates = {
+      CSIF: { old: [12, 11, 18, 19, 9, 16, 14, 17], current: [13, 12, 19, 22, 8, 16, 18, 20] },
+      ANPE: { old: [8, 11, 5, 9, 6, 12, 10, 17], current: [9, 14, 8, 10, 7, 16, 11, 23] },
+      USTEA: { old: [6, 11, 6, 5, 6, 4, 7, 11], current: [6, 12, 7, 7, 6, 4, 10, 15] },
+      CCOO: { old: [3, 9, 4, 5, 5, 3, 10, 6], current: [2, 6, 3, 4, 3, 3, 8, 8] },
+      ASADIÁN: { old: [3, 4, 2, 4, 4, null, 6, 5], current: [3, 3, 0, 4, 4, 0, 6, 5] },
+      SADIA: { current: [0, 6, 0, null, 4, 0, 4, 0] },
+      DxP: { old: [7, null, null, null, null, null, null, null], current: [9, null, 4, null, null, null, null, 0] },
+      UGT: { old: [4, 3, 3, 3, 2, 2, 5, 4], current: [3, 0, 0, 0, 3, 0, 4, 0] },
+      CGT: { old: [0, 4, 0, 0, 3, 0, 3, 5], current: [0, 0, null, 0, 2, 0, 0, 0] },
+      APIA: { old: [0, 0, null, 0, 0, 0, 4, 4], current: [null, 0, null, 0, 0, 0, 0, 0] },
+      CELE: { current: [0, 0, 0, null, null, null, 0, null] },
+      CSTA: { current: [null, null, null, 0, null, null, null, null] },
+      SIEP: { old: [null, null, 3, null, null, null, null, null] },
+      USO: { old: [null, null, null, null, null, null, null, 0] }
+    };
     const formatPct = value => value.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
     const difference = item => item.old === null || item.current === null ? "—" : (item.current - item.old > 0 ? "+" : "") + (item.current - item.old);
     const rows = document.getElementById("rows");
     const table = document.getElementById("table-body");
+    const dialog = document.getElementById("union-dialog");
+    const dialogClose = document.getElementById("dialog-close");
+    let dialogOpener;
+    function showUnionDetails(item, opener) {
+      const votes = votes2026[item.name] || {};
+      const oldVotes = votes2022[item.name] || {};
+      const delegates = provincialDelegates[item.name];
+      const formatNumber = value => value == null ? "—" : value.toLocaleString("es-ES");
+      const subtotal = Object.values(votes).reduce((sum, value) => sum + value, 0);
+      const covered = Object.keys(votes).map(code => provinces[code]).join(", ");
+      const provinceRows = Object.entries(provinces).map(([code, name], index) => `<tr><th scope="row">${name}</th><td>${formatNumber(delegates.old?.[index])}</td><td>${formatNumber(delegates.current?.[index])}</td><td>${formatNumber(oldVotes[code])}</td><td>${formatNumber(votes[code])}</td></tr>`).join("");
+      document.getElementById("dialog-title").textContent = item.name;
+      document.getElementById("dialog-content").innerHTML = `<p id="dialog-description">Datos provisionales, pendientes de confirmación oficial. Delegados autonómicos: 2022 ${formatNumber(item.old)} · 2026 ${formatNumber(item.current)}.</p>
+        <p>Votos de 2022 en Andalucía: <strong>${formatNumber(totals2022[item.name])}${totals2022[item.name] == null ? "" : "*"}</strong>. ${covered ? `Votos de 2026: <strong>${formatNumber(subtotal)}*</strong>, subtotal parcial de ${covered}. No es el total de Andalucía.` : "Votos provinciales de 2026: no disponibles en la fuente consultada."}</p>
+        <p class="dialog-note">Desliza la tabla horizontalmente para ver todos los datos.</p>
+        <div class="table-scroll" role="region" aria-label="Tabla de resultados por provincia" tabindex="0"><table><thead><tr><th scope="col">Provincia</th><th scope="col">Delegados 2022</th><th scope="col">Delegados 2026</th><th scope="col">Votos 2022*</th><th scope="col">Votos 2026*</th></tr></thead><tbody>${provinceRows}</tbody></table></div>
+        <p class="dialog-note">«—» significa que no consta un dato individual en el recuento consultado; no equivale a cero. USTEA solo desglosa votos de 2022 para candidaturas con representación en cada provincia.${item.name === "CELE" ? " CELE se constituyó en 2026." : ""}${item.name === "CSIF" || item.name === "UGT" ? " En Granada 2022, ANPE y USTEA discrepan sobre los delegados; se muestran los de ANPE." : ""}</p>
+        <p class="dialog-note">* Votos provisionales; otras fuentes pueden ofrecer cifras distintas. <a href="https://educacion.ustea.org/datos-y-resultados-de-las-elecciones-sindicales-docentes-en-la-educacion-publica-andalucia-y-resto-del-estado/" target="_blank" rel="noopener noreferrer">Totales 2022: USTEA ↗</a> · <a href="https://educacion.ustea.org/wp-content/uploads/2022/12/datosprovinciales-1.pdf" target="_blank" rel="noopener noreferrer">Votos provinciales 2022: USTEA ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">Votos 2026: CGT-A ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">Delegados 2026: ANPE ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">Delegados 2022: ANPE ↗</a>${item.url ? ` · <a href="${item.url}" target="_blank" rel="noopener noreferrer">Web de ${item.name} ↗</a>` : ""}</p>`;
+      dialogOpener = opener;
+      dialog.showModal();
+      dialogClose.focus();
+    }
+    dialogClose.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      const focusable = dialog.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    dialog.addEventListener("close", () => dialogOpener?.focus());
     election.unions.forEach(item => {
       const currentPct = item.current === null ? null : pct(item.current, election.total2026);
       const oldPct = item.old === null ? null : pct(item.old, election.total2022);
@@ -155,9 +229,11 @@
       const icon = `<span class="union-icon" aria-hidden="true"><span class="icon-placeholder">${item.name}</span>${item.icon ? `<img src="assets/sindicatos/${item.icon}" alt="">` : ""}</span>`;
       const barClass = value => value === null ? " unknown" : value === 0 ? " zero" : "";
       const votes = votes2026[item.name];
-      const voteLabel = votes ? `<a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">${Object.values(votes).reduce((sum, value) => sum + value, 0).toLocaleString("es-ES")}*</a><br>parcial: ${Object.keys(votes).join(" · ")}` : "—";
-      row.innerHTML = `<div class="plot" aria-hidden="true"><div class="bar${barClass(currentPct)}" style="--height:${currentPct === null ? 0 : currentPct / 40 * 100}%;--color:${item.color}"></div><div class="bar previous${barClass(oldPct)}" style="--height:${oldPct === null ? 0 : oldPct / 40 * 100}%"></div></div><span class="row-name">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${icon}${item.name}</a>` : `${icon}${item.name}`}</span><div class="values"><span class="sr-only">Delegados 2026: </span><strong>${item.current === null ? "—" : item.current}</strong> · ${currentPct === null ? "—" : formatPct(currentPct)}<span class="sr-only">. 2022: ${item.old === null ? "dato no disponible" : `${item.old} representantes, ${formatPct(oldPct)}`}</span></div><div class="votes">Votos 2026:<br>${voteLabel}<br>2022: ${item.name === "CELE" ? "no concurría" : "—"}</div>`;
+      const voteLabel = votes ? `${Object.values(votes).reduce((sum, value) => sum + value, 0).toLocaleString("es-ES")}* (parcial)` : "—";
+      const oldVoteLabel = totals2022[item.name] == null ? (item.name === "CELE" ? "no concurría" : "—") : `${totals2022[item.name].toLocaleString("es-ES")}*`;
+      row.innerHTML = `<div class="plot" aria-hidden="true"><div class="bar${barClass(currentPct)}" style="--height:${currentPct === null ? 0 : currentPct / 40 * 100}%;--color:${item.color}"></div><div class="bar previous${barClass(oldPct)}" style="--height:${oldPct === null ? 0 : oldPct / 40 * 100}%"></div></div><span class="row-name">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${icon}${item.name}</a>` : `${icon}${item.name}`}</span><div class="values"><span class="sr-only">Delegados 2026: </span><strong>${item.current === null ? "—" : item.current}</strong> · ${currentPct === null ? "—" : formatPct(currentPct)}<span class="sr-only">. 2022: ${item.old === null ? "dato no disponible" : `${item.old} representantes, ${formatPct(oldPct)}`}</span></div><div class="votes">Votos 2026:<br>${voteLabel}<br>2022: ${oldVoteLabel}</div><button class="detail-button" type="button" aria-label="Ver detalle de ${item.name}">Ver detalle</button>`;
       row.querySelector("img")?.addEventListener("error", event => event.currentTarget.remove());
+      row.querySelector(".detail-button").addEventListener("click", event => showUnionDetails(item, event.currentTarget));
       rows.appendChild(row);
       const tr = document.createElement("tr");
       tr.innerHTML = `<td>${label}</td><td>${item.old === null ? "No disponible" : item.old}</td><td>${item.current === null ? "No disponible" : item.current}</td><td>${currentPct === null ? "—" : formatPct(currentPct)}</td><td>${delta}</td>`;
