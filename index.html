@@ -47,6 +47,7 @@
     .participation-chart{max-width:620px;margin-top:20px;display:grid;gap:12px}.participation-row{display:grid;grid-template-columns:45px 1fr 76px;align-items:center;gap:4px 10px;font-size:12px}.participation-track{height:12px;background:#e5e7e7;border-radius:4px;overflow:hidden}.participation-fill{height:100%;width:42.96%;background:#505a5a;border-radius:4px}.participation-fill.hypothetical{width:48.5%;background:repeating-linear-gradient(90deg,#515b5b 0 12px,#b7c1bf 12px 19px)}.participation-value{text-align:right}.participation-label{grid-column:2 / -1;color:#4f6259;font-size:11px}.participation-scale{display:flex;justify-content:space-between;margin:4px 86px 0 55px;color:#60716b;font-size:10px}.participation-method{max-width:780px;font-size:12px;line-height:1.65;color:#50645c;margin:15px 0 0}.participation-method a{color:#187253;text-underline-offset:3px}
     .participation-details summary{display:flex;align-items:center;gap:8px;list-style:none}.participation-details summary::-webkit-details-marker{display:none}.method-arrow{width:16px;height:16px;flex:none;transition:transform .2s ease}.participation-details[open] .method-arrow{transform:rotate(90deg)}
     .columns{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .mesa-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}.summary-cards{display:grid;gap:8px;margin-top:24px}.summary-heading{margin:0 0 2px;color:var(--muted);font-size:11px;font-weight:750}.summary-card{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#f8faf7}.summary-card h3{margin:0;color:var(--muted);font-size:11px;font-weight:700}.summary-card strong{display:block;margin:3px 0;font-size:19px;line-height:1.15}.summary-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
     .pill{font-size:10px;font-weight:800;color:#966728;background:#fbf4e3;border:1px solid #f3e5c4;border-radius:99px;padding:6px 9px;white-space:nowrap}
     .table-scene{margin-top:24px;background:#f4f8f2;border:1px solid #e4ede1;border-radius:14px;padding:20px;text-align:center}
     .admin{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #dce8da;border-radius:8px;padding:9px 18px;font-size:12px;font-weight:750;text-align:left}.admin img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;flex:none}
@@ -76,13 +77,15 @@
     [data-theme="dark"] .axis,[data-theme="dark"] th{color:#bccdc0}[data-theme="dark"] .bar:not(.previous):not(.zero):not(.unknown){box-shadow:0 0 0 1px #ffffff77}
     [data-theme="dark"] .chart-foot,[data-theme="dark"] .context-list li,[data-theme="dark"] th,[data-theme="dark"] td,[data-theme="dark"] footer{border-color:#3a5146}
     [data-theme="dark"] .table-scene{background:#263b2f;border-color:#466352}[data-theme="dark"] .admin,[data-theme="dark"] .union{background:#fff;border-color:#dce8da;color:#142d2a}[data-theme="dark"] .meeting{background:#375b45;border-color:#55715e;color:#e3f2e5}
+    [data-theme="dark"] .summary-card{background:#263b2f}
     [data-theme="dark"] .pact-result{background:#1c2b24}[data-theme="dark"] .pact-bar,[data-theme="dark"] .pact-bar span{background:#40584a}[data-theme="dark"] .pact-bar span.selected{background:var(--union-color)}[data-theme="dark"] .pactometer details a{color:#93ddb0}
     [data-theme="dark"] summary,[data-theme="dark"] .sources a,[data-theme="dark"] .dialog-content a{color:#93ddb0}
     [data-theme="dark"] .dialog-contacts .affiliate{background:#65c590;color:#10271b}
     [data-theme="dark"] .dialog-socials a{border-color:#658673;color:#d4ead4}[data-theme="dark"] .dialog-socials a:hover{background:#3a5946}
     [data-theme="dark"] .credit-area{background:linear-gradient(135deg,#064e3b,#022c22)}[data-theme="dark"] .credit-area::after{background:linear-gradient(to bottom,#101a16,transparent)}[data-theme="dark"] .credit-wave{opacity:.34}[data-theme="dark"] .credit-card{background:#1c2b24;border-color:#55715e;color:#edf5ee}[data-theme="dark"] .credit-repo,[data-theme="dark"] .credit-social{background:#2b4235;border-color:#658673;color:#eef8ef}[data-theme="dark"] .credit-repo:hover,[data-theme="dark"] .credit-social:hover{background:#3a5946}
     [data-theme="dark"] .participation-track{background:#38433f}[data-theme="dark"] .participation-fill{background:#d7dfdc}[data-theme="dark"] .participation-fill.hypothetical{background:repeating-linear-gradient(90deg,#d3ded9 0 12px,#758780 12px 19px)}[data-theme="dark"] .participation-label,[data-theme="dark"] .participation-method{color:#d1ddd4}[data-theme="dark"] .participation-method a{color:#93ddb0}
-    @media(max-width:750px){.wrap{width:min(100% - 30px,1160px)}.nav{height:56px}.card{padding:20px}.columns{grid-template-columns:1fr}.legend{gap:11px}.axis,.bar-line{grid-template-columns:30px minmax(0,1fr) 91px}.bar-votes{grid-column:2 / -1}}
+    @media(max-width:750px){.wrap{width:min(100% - 30px,1160px)}.nav{height:56px}.card{padding:20px}.columns,.mesa-layout{grid-template-columns:1fr}.summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.summary-heading{grid-column:1 / -1}.legend{gap:11px}.axis,.bar-line{grid-template-columns:30px minmax(0,1fr) 91px}.bar-votes{grid-column:2 / -1}}
+    @media(max-width:380px){.summary-cards{grid-template-columns:1fr}}
     @media(max-width:520px){.nav,.navright{gap:8px}.brand{gap:7px;font-size:15px}#mesa .section-title{align-items:flex-start;flex-direction:column;gap:8px}.axis{padding-left:56px;font-size:9px}.axis-scale{height:16px}.axis-scale span:not(:first-child):not(:last-child){display:none}.row{grid-template-columns:48px minmax(0,1fr);gap:8px}.union-icon{width:48px;height:48px}}
     @media(max-width:600px){.nav{height:auto;display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"brand theme" "meta meta";gap:6px 8px;padding:8px 0}.brand{grid-area:brand}.brand h1{font-size:16px}.navright{display:contents}.nav-meta{grid-area:meta;gap:6px}.nav-meta .badge,.nav-meta .status-strip{font-size:9px;padding:5px 7px}.theme-toggle{grid-area:theme}}
     @media(max-width:640px){.credit-area{min-height:200px}}
@@ -100,6 +103,7 @@
     <section class="card" id="mesa" aria-labelledby="mesa-title">
       <p class="sr-only">Resultados sindicales del personal docente no universitario de la enseñanza pública.</p>
         <div class="section-title"><h2 id="mesa-title">«Pactómetro» con resultados de la mesa sectorial</h2><span class="pill">Pendiente de confirmar</span></div>
+        <div class="mesa-layout">
         <div class="pactometer">
           <div class="table-scene">
             <div class="admin"><img src="assets/junta-andalucia.png" alt="">Consejería de Educación</div><div class="meeting">Mesa de negociación</div>
@@ -120,6 +124,14 @@
             <p>Un <a href="https://www.juntadeandalucia.es/boja/2025/203/16" target="_blank" rel="noopener noreferrer">acuerdo publicado en 2025 ↗</a> fue firmado por la Administración, CSIF, ANPE y UGT; no acredita el reparto actual de la mesa.</p>
           </details>
           <noscript><p class="pact-note">Activa JavaScript para seleccionar sindicatos y calcular la suma.</p></noscript>
+        </div>
+        <aside class="summary-cards" aria-label="Resumen autonómico" aria-live="polite" aria-atomic="true">
+          <p class="summary-heading" id="summary-year">Andalucía · 2026</p>
+          <div class="summary-card"><h3>Delegados</h3><strong id="summary-delegates">394</strong><p>Resultados provisionales</p></div>
+          <div class="summary-card"><h3>Primera fuerza</h3><strong id="summary-leader">CSIF</strong><p id="summary-leader-detail">128 delegados · 32,5 %</p></div>
+          <div class="summary-card"><h3>Votos disponibles</h3><strong id="summary-votes">40 686</strong><p id="summary-votes-detail">Subtotal de seis provincias, no total andaluz. Censo hipotético: ≈117 000, no oficial.</p></div>
+          <div class="summary-card"><h3>Referencia orientativa</h3><strong>10 %</strong><p>De delegados, no de votos; no determina por sí sola la composición de la mesa.</p></div>
+        </aside>
         </div>
     </section>
     <section class="card" id="resultados" style="margin-top:20px" aria-labelledby="results-title">
@@ -348,6 +360,15 @@
       const year = yearSelect.value;
       const field = year === "2026" ? "current" : "old";
       const electionTotal = year === "2026" ? election.total2026 : election.total2022;
+      const leader = election.unions.reduce((best, item) => item[field] > best[field] ? item : best);
+      document.getElementById("summary-year").textContent = `Andalucía · ${year}`;
+      document.getElementById("summary-delegates").textContent = formatNumber(electionTotal);
+      document.getElementById("summary-leader").textContent = leader.name;
+      document.getElementById("summary-leader-detail").textContent = `${formatNumber(leader[field])} delegados · ${formatPct(pct(leader[field], electionTotal))}`;
+      document.getElementById("summary-votes").textContent = formatNumber(year === "2026" ? partialVotes : 48891);
+      document.getElementById("summary-votes-detail").textContent = year === "2026"
+        ? "Subtotal de seis provincias, no total andaluz. Censo hipotético: ≈117 000, no oficial."
+        : "Votos emitidos en Andalucía, según USTEA.";
       const pactTotal = pactUnions.reduce((total, item) => total + item[field], 0);
       const outsideBelowTen = outsidePact.every(item => item[field] !== null && pct(item[field], electionTotal) < 10);
       document.getElementById("pact-year").textContent = `Simulación de cinco sindicatos · Andalucía ${year}.`;
