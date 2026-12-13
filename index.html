@@ -7,7 +7,7 @@
   <title>Elecciones docentes · Andalucía 2026</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142d2a;background:#f5f4ee;font-synthesis:none;--ink:#142d2a;--muted:#60716b;--green:#00694f;--line:#dce4da}
-    *{box-sizing:border-box}body{margin:0}a{color:inherit}button{font:inherit}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit}button{font:inherit}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
     .top{background:#fff;border-bottom:1px solid var(--line)}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -16,7 +16,7 @@
     .navright{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:650;color:#50645c}
     .navright a{text-decoration:none}.navright a:hover{text-decoration:underline}
     .badge{background:#edf5ee;color:#176344;border:1px solid #d5e8d8;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
-    main{padding:42px 0 64px}.breadcrumbs{font-size:12px;color:#77867b;margin-bottom:32px}.breadcrumbs strong{color:#34544a}
+    main{padding:42px 0 64px}
     .hero{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:35px}
     .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800;color:#397960}
     h1{font-size:clamp(38px,5.5vw,68px);line-height:1.04;letter-spacing:-.065em;margin:12px 0 15px}
@@ -30,14 +30,10 @@
     h2{margin:8px 0 8px;font-size:25px;letter-spacing:-.045em;line-height:1.2}.sub{color:#718078;font-size:13px;line-height:1.6;margin:0;max-width:620px}
     .toggle{border:1px solid #d9e3da;background:#f8faf7;padding:9px 12px;border-radius:9px;color:#31584a;white-space:nowrap;cursor:pointer;font-size:12px;font-weight:700}
     .toggle:hover{background:#ebf4eb}.toggle:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d69a20;outline-offset:3px}
-    .legend{display:flex;flex-wrap:wrap;gap:17px;align-items:center;font-size:11px;color:#697b72;margin:25px 0 24px}.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:10px;height:10px;border-radius:3px;background:#00694f}.swatch.old{background:#dce5dc}.threshold-key{height:13px;border-left:2px dashed #bb8b40}
-    .chart{--label:115px;--value:145px}.axis,.row{display:grid;grid-template-columns:var(--label) minmax(0,1fr) var(--value);gap:12px}.axis{font-size:10px;color:#8c9a90;margin-bottom:13px}.ticks{position:relative;display:flex;justify-content:space-between}.ticks span:first-child{transform:none}.ticks span:last-child{transform:none}
-    .rows{position:relative}.row{align-items:center;min-height:57px}.row-name{font-weight:750;font-size:13px}.row-name small{display:block;font-weight:500;color:#96a399;font-size:10px;margin-top:3px}
-    .plot{height:42px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;background:repeating-linear-gradient(to right,#e9efe9 0,#e9efe9 1px,transparent 1px,transparent 25%)}
-    .plot:after{content:"";position:absolute;left:25%;top:-8px;bottom:-8px;border-left:1px dashed #bb8b40;z-index:1;pointer-events:none}
-    .bar{position:relative;height:12px;border-radius:0 4px 4px 0;width:var(--width);background:var(--color);z-index:2;min-width:2px}.bar.previous{height:7px;background:#dce5dc;z-index:0}.bar.unknown{background:transparent;min-width:0}
-    .values{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.values strong{font-size:15px;letter-spacing:-.03em}.values span{font-size:11px;color:#77877c}.change{margin-left:auto;font-size:11px!important;font-weight:750;color:#267a58!important}.change.down{color:#ac6b52!important}.change.neutral{color:#98a49a!important}
-    .chart.no-old .previous{display:none}.chart.no-old .row{min-height:48px}
+    .legend{display:flex;flex-wrap:wrap;gap:17px;align-items:center;font-size:11px;color:#697b72;margin:25px 0 24px}.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:10px;height:10px;border-radius:3px;background:#00694f}.swatch.old{background:#a9bdb0}.threshold-key{width:14px;border-top:2px dashed #bb8b40}
+    .chart-scroll{overflow-x:auto;padding-top:8px}.chart{min-width:960px}.chart-body{display:flex;gap:9px}.axis{height:240px;width:28px;flex:none;position:relative;color:#8c9a90;font-size:10px}.axis span{position:absolute;right:0;transform:translateY(-50%)}.axis span:nth-child(1){top:0}.axis span:nth-child(2){top:25%}.axis span:nth-child(3){top:50%}.axis span:nth-child(4){top:75%}.axis span:nth-child(5){top:100%}
+    .rows{display:flex;flex:1;background:repeating-linear-gradient(to top,#e9efe9 0,#e9efe9 1px,transparent 1px,transparent 25%);background-size:100% 240px;background-repeat:no-repeat;position:relative}.rows:before{content:"";position:absolute;top:180px;left:0;right:0;border-top:1px dashed #bb8b40;pointer-events:none}
+    .row{flex:1;min-width:64px;text-align:center}.plot{height:240px;display:flex;align-items:end;justify-content:center;gap:4px}.bar{height:var(--height);width:16px;background:var(--color);border-radius:4px 4px 0 0;position:relative}.bar.previous{background:#a9bdb0}.bar.zero{height:2px}.bar.unknown{height:0}.row-name{font-weight:750;font-size:11px;display:block;margin:10px 0 4px}.row-name a{text-underline-offset:3px}.values{font-size:11px;color:#718078;white-space:nowrap}.values strong{color:#142d2a}.chart.no-old .previous{display:none}
     .chart-foot{border-top:1px solid #edf1ec;padding-top:16px;margin-top:20px;color:#76857a;font-size:11px;line-height:1.6}
     .columns{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-top:20px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .pill{font-size:10px;font-weight:800;color:#966728;background:#fbf4e3;border:1px solid #f3e5c4;border-radius:99px;padding:6px 9px;white-space:nowrap}
@@ -49,8 +45,8 @@
     details{margin-top:20px}summary{cursor:pointer;font-size:14px;font-weight:750;color:#315b4a}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid #edf1ec}th{color:#73867a;font-size:11px}td:not(:first-child),th:not(:first-child){text-align:right}.table-scroll{overflow:auto}
     .sources{margin-top:20px;font-size:12px;color:#6b7c71;line-height:1.75}.sources a{color:#187253;text-underline-offset:3px}.sources p{margin:6px 0}
     footer{border-top:1px solid #dfe7dd;padding:24px 0 38px;color:#87968a;font-size:11px}.footer-content{display:flex;justify-content:space-between;gap:20px}
-    @media(max-width:750px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}.navright a{display:none}.hero{display:block}.hero-note{margin-top:23px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:19px}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff20}.metric strong{font-size:26px}.card{padding:20px}.head{display:block}.toggle{margin-top:16px}.columns{grid-template-columns:1fr}.chart{--label:75px;--value:91px}.axis,.row{gap:7px}.row-name{font-size:11px}.values{gap:4px;flex-wrap:wrap}.values strong{font-size:13px}.values span,.change{font-size:10px!important}.change{margin-left:0}.legend{gap:11px}.footer-content{display:block}}
-    @media(max-width:380px){.chart{--label:65px;--value:80px}.values span{display:none}.badge{font-size:10px}}
+    @media(max-width:750px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}.navright a{display:none}.hero{display:block}.hero-note{margin-top:23px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:19px}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #ffffff20}.metric strong{font-size:26px}.card{padding:20px}.head{display:block}.toggle{margin-top:16px}.columns{grid-template-columns:1fr}.legend{gap:11px}.footer-content{display:block}}
+    @media(max-width:380px){.badge{font-size:10px}}
   </style>
 </head>
 <body>
@@ -61,10 +57,9 @@
     </div>
   </header>
   <main class="wrap" id="inicio">
-    <div class="breadcrumbs">Elecciones docentes <span aria-hidden="true"> / </span> <strong>Andalucía</strong></div>
     <section class="hero" aria-labelledby="title">
-      <div><div class="eyebrow">Educación pública · elecciones sindicales</div><h1 id="title">Los resultados,<br>en perspectiva.</h1><p class="lede">Así se reparte la representación del profesorado en Andalucía y cómo cambia respecto a las elecciones anteriores.</p></div>
-      <div class="hero-note"><strong>Andalucía · 3 de diciembre de 2026</strong>Recuento provisional de CGT-A.<br>Pendiente de confirmación oficial por la Junta.</div>
+      <div><h1 id="title">Elecciones docentes<br>en Andalucía</h1><p class="lede">Representación sindical en la educación pública: 2026 y 2022.</p></div>
+      <div class="hero-note"><strong>3 de diciembre de 2026</strong>Resultados provisionales.<br>Pendientes de confirmación oficial.</div>
     </section>
     <section class="metrics" aria-label="Cifras destacadas">
       <div class="metric"><small>Delegados y delegadas</small><strong>394</strong><span>En las juntas provinciales</span></div>
@@ -73,13 +68,18 @@
       <div class="metric"><small>Referencia autonómica</small><strong>10 %</strong><span>De representantes, no de votos</span></div>
     </section>
     <section class="card" id="resultados" aria-labelledby="results-title">
-      <div class="head"><div><div class="kicker">01 / Resultados autonómicos</div><h2 id="results-title">La representación, sindicato a sindicato</h2><p class="sub">Porcentaje sobre el total de representantes elegidos en las ocho juntas provinciales. La cifra de la derecha corresponde a 2026.</p></div><button class="toggle" id="compare" type="button" aria-pressed="true">✓ Comparar con 2022</button></div>
-      <div class="legend"><span class="key"><i class="swatch"></i> 2026</span><span class="key"><i class="swatch old"></i> 2022</span><span class="key"><i class="threshold-key"></i> Referencia del 10 %</span><span>Variación en representantes, no en puntos porcentuales</span></div>
-      <div class="chart" id="chart" aria-label="Comparativa de representación por sindicato">
-        <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0 %</span><span>10 %</span><span>20 %</span><span>30 %</span><span>40 %</span></div><span></span></div>
-        <div class="rows" id="rows"></div>
+      <div class="head"><div><h2 id="results-title">Representación por sindicato</h2><p class="sub">Porcentaje de delegados en las ocho juntas provinciales; las cifras bajo cada barra corresponden a 2026.</p></div><button class="toggle" id="compare" type="button" aria-pressed="true">✓ Comparar con 2022</button></div>
+      <div class="legend"><span class="key"><i class="swatch"></i> 2026</span><span class="key"><i class="swatch old"></i> 2022</span><span class="key"><i class="threshold-key"></i> Referencia del 10 %</span></div>
+      <div class="chart-scroll"><div class="chart" id="chart" aria-label="Comparativa de representación por sindicato">
+        <div class="chart-body"><div class="axis" aria-hidden="true"><span>40 %</span><span>30 %</span><span>20 %</span><span>10 %</span><span>0 %</span></div><div class="rows" id="rows"></div></div>
       </div>
-      <p class="chart-foot">La línea del 10 % es una referencia visual, no determina por sí sola la composición de la mesa. La gráfica utiliza el recuento provisional de CGT-A; STEs-i publica cifras distintas para ANPE y CCOO. Los datos de 2022 están pendientes de confirmación oficial. Los colores identifican filas y no indican orientación política.</p>
+      </div>
+      <p class="chart-foot">Desliza la gráfica para ver todas las candidaturas. «—» indica dato no disponible; 0 indica ausencia de delegados. La línea del 10 % es orientativa y no determina por sí sola la composición de la mesa.</p>
+    </section>
+    <section class="card" style="margin-top:20px" aria-labelledby="participation-title">
+      <h2 id="participation-title">Participación</h2>
+      <p class="sub">2026: pendiente · 2022: pendiente. No hemos localizado cifras autonómicas comparables de votantes y censo para ambos años. El porcentaje de delegados no es participación ni porcentaje de votos.</p>
+      <p class="small-note">Como referencia, <a href="https://revista.anpe.es/valoracion-de-las-elecciones-sindicales-2022-23/" target="_blank" rel="noopener noreferrer">ANPE publicó un 57 % para el conjunto de los procesos estatales de 2022-2023</a>; no es un dato de Andalucía y no se compara aquí con 2026.</p>
     </section>
     <div class="columns">
       <section class="card" id="mesa" aria-labelledby="mesa-title">
@@ -92,16 +92,16 @@
         <div class="kicker">03 / Para entender los datos</div><h2 id="context-title">El contexto importa</h2>
         <ul class="context-list">
           <li><span class="number">01</span><div><strong>Ocho juntas, una suma</strong><p>El total autonómico agrega representantes provinciales; no es una cámara de 394 escaños.</p></div></li>
-          <li><span class="number">02</span><div><strong>Dos años, dos totales</strong><p>Los porcentajes se calculan sobre 394 representantes en 2026 y 382 en 2022, según los datos facilitados.</p></div></li>
-          <li><span class="number">03</span><div><strong>No todo es comparable</strong><p>DxP figuraba dentro de «Otros» en 2022. No se asigna una variación cuando no se dispone de un dato individual comparable.</p></div></li>
+          <li><span class="number">02</span><div><strong>Dos años, dos totales</strong><p>Los porcentajes se calculan sobre 394 representantes en 2026 y 382 en 2022, según ANPE.</p></div></li>
+          <li><span class="number">03</span><div><strong>Datos pendientes</strong><p>Una candidatura ausente de un recuento no equivale necesariamente a cero representantes.</p></div></li>
         </ul>
       </section>
     </div>
     <section class="card" id="fuentes" style="margin-top:20px" aria-labelledby="sources-title">
       <div class="kicker">Metodología y fuentes</div><h2 id="sources-title">Los números detrás de la gráfica</h2>
-      <p class="sub">Las cifras de 2026 proceden del recuento provisional de CGT-A y están pendientes de confirmación oficial por la Junta de Andalucía. STEs-i también publica resultados provisionales, con diferencias que se detallan a continuación.</p>
-      <details><summary>Ver tabla de datos y notas</summary><div class="table-scroll"><table><thead><tr><th>Sindicato</th><th>2022</th><th>2026</th><th>% 2026</th><th>Variación</th></tr></thead><tbody id="table-body"></tbody></table></div><p class="small-note">En 2022, APIA y Otros sumaban 18 representantes (8 y 10, respectivamente). No se asigna cero en 2026 a ese agregado ni se calcula una variación: las categorías no son necesariamente comparables. SADIA: dato individual anterior no disponible.</p></details>
-      <div class="sources"><p><strong>Diferencias entre recuentos provisionales:</strong> CGT-A atribuye 98 representantes a ANPE y 37 a CCOO; STEs-i recoge 97 y 39, respectivamente. La gráfica mantiene el desglose de CGT-A completo, sin combinar las dos fuentes. STEs-i solo incluye algunas organizaciones, por lo que su tabla no ofrece por sí sola el reparto autonómico completo.</p><p>Para 2022, las cifras de CSIF, ANPE, USTEA, CCOO y UGT coinciden con la tabla de STEs-i; las demás proceden de la información facilitada. La composición de la mesa es orientativa. Los datos y la composición deben contrastarse con la documentación oficial.</p><p><a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">Recuento de CGT-A ↗</a> · <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">Resumen estatal provisional de STEs-i (PDF) ↗</a> · <a href="https://anpeandalucia.es/notices/207580/ANPE-el-sindicato-cuyo-apoyo-por-parte-del-profesorado-crece-mas-en-Andalucia" target="_blank" rel="noopener noreferrer">Resultado y comparativa de ANPE ↗</a></p></div>
+      <p class="sub">Recuentos provisionales de ANPE; el reparto de 2026 coincide con el resumen de CGT-A. Pendientes de confirmación oficial.</p>
+      <details><summary>Ver tabla y notas</summary><div class="table-scroll"><table><thead><tr><th>Sindicato</th><th>2022</th><th>2026</th><th>% 2026</th><th>Variación</th></tr></thead><tbody id="table-body"></tbody></table></div><p class="small-note">El desglose de «Otros» de ANPE permite atribuir en 2022 siete representantes a DxP en Almería y tres a SIEP en Córdoba; USO figura con cero en Sevilla. El cero de CELE en 2022 refleja que el sindicato se constituyó en 2026. Para SIEP y USO no consta el dato de 2026; para SADIA y CSTA, el de 2022.</p></details>
+      <div class="sources"><p><strong>Fuentes:</strong> <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026, desglose provincial (PDF) ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 (PDF) ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026 ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">Constitución de CELE (BOJA) ↗</a>.</p><p>STEs-i publica otro recuento provisional con 97 representantes para ANPE y 39 para CCOO: <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">resumen estatal (PDF) ↗</a>.</p></div>
     </section>
   </main>
   <footer><div class="wrap footer-content"><span>ELECCIONES DOCENTES · ANDALUCÍA</span><span>Una primera ficha para entender la representación docente.</span></div></footer>
@@ -110,33 +110,39 @@
     const election = {
       total2022: 382, total2026: 394,
       unions: [
-        { name: "CSIF", old: 116, current: 128, color: "#006b52" },
-        { name: "ANPE", old: 78, current: 98, color: "#32896b" },
-        { name: "USTEA", old: 56, current: 67, color: "#61a37e" },
-        { name: "CCOO", old: 45, current: 37, color: "#c96358" },
-        { name: "ASADIÁN", old: 28, current: 25, color: "#8d82a8" },
-        { name: "SADIA", old: null, current: 14, color: "#b28d57" },
-        { name: "DxP", old: null, current: 13, color: "#6886a0", note: "En Otros en 2022" },
-        { name: "UGT", old: 26, current: 10, color: "#ca8671" },
-        { name: "CGT", old: 15, current: 2, color: "#9b6c66" }
+        { name: "CSIF", old: 116, current: 128, color: "#006b52", url: "https://www.csif.es/" },
+        { name: "ANPE", old: 78, current: 98, color: "#32896b", url: "https://anpeandalucia.es/" },
+        { name: "USTEA", old: 56, current: 67, color: "#61a37e", url: "https://educacion.ustea.org/" },
+        { name: "CCOO", old: 45, current: 37, color: "#c96358", url: "https://feandalucia.ccoo.es/" },
+        { name: "ASADIÁN", old: 28, current: 25, color: "#8d82a8", url: "https://asadian.es/" },
+        { name: "SADIA", old: null, current: 14, color: "#b28d57", url: "https://www.sadiasindicato.org/" },
+        { name: "DxP", old: 7, current: 13, color: "#6886a0", url: "https://www.docentesxlapublica.com/" },
+        { name: "UGT", old: 26, current: 10, color: "#ca8671", url: "https://ugtserviciospublicosandalucia.es/index.php/ensenanza" },
+        { name: "CGT", old: 15, current: 2, color: "#9b6c66", url: "https://cgtaeducacion.org/" },
+        { name: "APIA", old: 8, current: 0, color: "#866e56", url: "https://aso-apia.org/" },
+        { name: "CELE", old: 0, current: 0, color: "#577e74", url: "https://linktr.ee/celesindicato" },
+        { name: "CSTA", old: null, current: 0, color: "#577e74" },
+        { name: "SIEP", old: 3, current: null, color: "#577e74", url: "https://siep.org/" },
+        { name: "USO", old: 0, current: null, color: "#577e74", url: "https://feusoandalucia.es/" }
       ]
     };
     const pct = (value, total) => value / total * 100;
     const formatPct = value => value.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
-    const difference = item => item.old === null ? "—" : (item.current - item.old > 0 ? "+" : "") + (item.current - item.old);
+    const difference = item => item.old === null || item.current === null ? "—" : (item.current - item.old > 0 ? "+" : "") + (item.current - item.old);
     const rows = document.getElementById("rows");
     const table = document.getElementById("table-body");
     election.unions.forEach(item => {
-      const currentPct = pct(item.current, election.total2026);
+      const currentPct = item.current === null ? null : pct(item.current, election.total2026);
       const oldPct = item.old === null ? null : pct(item.old, election.total2022);
       const delta = difference(item);
       const row = document.createElement("div");
       row.className = "row";
-      row.setAttribute("aria-label", `${item.name}: ${item.current} representantes en 2026, ${formatPct(currentPct)}; ${item.old === null ? "dato individual de 2022 no disponible" : `${item.old} en 2022, ${formatPct(oldPct)}, variación ${delta}`}`);
-      row.innerHTML = `<div class="row-name">${item.name}${item.note ? `<small>${item.note}</small>` : ""}</div><div class="plot" aria-hidden="true"><div class="bar" style="--width:${currentPct / 40 * 100}%;--color:${item.color}"></div><div class="bar previous${oldPct === null ? " unknown" : ""}" style="--width:${oldPct === null ? 0 : oldPct / 40 * 100}%"></div></div><div class="values" aria-hidden="true"><strong>${item.current}</strong><span>${formatPct(currentPct)}</span><span class="change ${delta === "—" ? "neutral" : delta.startsWith("-") ? "down" : ""}">${delta}</span></div>`;
+      const label = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.name}</a>` : item.name;
+      const barClass = value => value === null ? " unknown" : value === 0 ? " zero" : "";
+      row.innerHTML = `<div class="plot" aria-hidden="true"><div class="bar${barClass(currentPct)}" style="--height:${currentPct === null ? 0 : currentPct / 40 * 100}%;--color:${item.color}"></div><div class="bar previous${barClass(oldPct)}" style="--height:${oldPct === null ? 0 : oldPct / 40 * 100}%"></div></div><span class="row-name">${label}</span><div class="values"><span class="sr-only">2026: </span><strong>${item.current === null ? "—" : item.current}</strong> · ${currentPct === null ? "—" : formatPct(currentPct)}<span class="sr-only">. 2022: ${item.old === null ? "dato no disponible" : `${item.old} representantes, ${formatPct(oldPct)}`}</span></div>`;
       rows.appendChild(row);
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${item.name}</td><td>${item.old === null ? "No disponible" : item.old}</td><td>${item.current}</td><td>${formatPct(currentPct)}</td><td>${delta}</td>`;
+      tr.innerHTML = `<td>${label}</td><td>${item.old === null ? "No disponible" : item.old}</td><td>${item.current === null ? "No disponible" : item.current}</td><td>${currentPct === null ? "—" : formatPct(currentPct)}</td><td>${delta}</td>`;
       table.appendChild(tr);
     });
     document.getElementById("compare").addEventListener("click", event => {
