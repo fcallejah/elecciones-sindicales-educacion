@@ -69,7 +69,7 @@
     </section>
     <section class="card" id="resultados" aria-labelledby="results-title">
       <div class="head"><div><h2 id="results-title">Representación por sindicato</h2><p class="sub">Porcentaje de delegados en las ocho juntas provinciales; las cifras bajo cada barra corresponden a 2026.</p></div><button class="toggle" id="compare" type="button" aria-pressed="true">✓ Comparar con 2022</button></div>
-      <div class="legend"><span class="key"><i class="swatch"></i> 2026</span><span class="key"><i class="swatch old"></i> 2022</span><span class="key"><i class="threshold-key"></i> Referencia del 10 %</span></div>
+      <div class="legend"><span class="key"><i class="swatch"></i> 2026 · colores de cada sindicato</span><span class="key"><i class="swatch old"></i> 2022</span><span class="key"><i class="threshold-key"></i> Referencia del 10 %</span></div>
       <div class="chart-scroll"><div class="chart" id="chart" aria-label="Comparativa de representación por sindicato">
         <div class="chart-body"><div class="axis" aria-hidden="true"><span>40 %</span><span>30 %</span><span>20 %</span><span>10 %</span><span>0 %</span></div><div class="rows" id="rows"></div></div>
       </div>
@@ -101,7 +101,7 @@
       <div class="kicker">Metodología y fuentes</div><h2 id="sources-title">Los números detrás de la gráfica</h2>
       <p class="sub">Recuentos provisionales de ANPE; el reparto de 2026 coincide con el resumen de CGT-A. Pendientes de confirmación oficial.</p>
       <details><summary>Ver tabla y notas</summary><div class="table-scroll"><table><thead><tr><th>Sindicato</th><th>2022</th><th>2026</th><th>% 2026</th><th>Variación</th></tr></thead><tbody id="table-body"></tbody></table></div><p class="small-note">El desglose de «Otros» de ANPE permite atribuir en 2022 siete representantes a DxP en Almería y tres a SIEP en Córdoba; USO figura con cero en Sevilla. El cero de CELE en 2022 refleja que el sindicato se constituyó en 2026. Para SIEP y USO no consta el dato de 2026; para SADIA y CSTA, el de 2022.</p></details>
-      <div class="sources"><p><strong>Fuentes:</strong> <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026, desglose provincial (PDF) ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 (PDF) ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026: votos provinciales ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">Constitución de CELE (BOJA) ↗</a>.</p><p>Los votos parciales se suman exclusivamente a partir de las provincias indicadas por CGT-A; no hay cifras suficientes para calcular totales autonómicos. Otras fuentes publican cifras provinciales diferentes. Los iconos proceden de las páginas o perfiles enlazados. La imagen de APIA está pendiente de verificación.</p><p>STEs-i publica otro recuento provisional con 97 representantes para ANPE y 39 para CCOO: <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">resumen estatal (PDF) ↗</a>.</p></div>
+      <div class="sources"><p><strong>Fuentes:</strong> <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026, desglose provincial (PDF) ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 (PDF) ↗</a> · <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026: votos provinciales ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">Constitución de CELE (BOJA) ↗</a>.</p><p>Los votos parciales se suman exclusivamente a partir de las provincias indicadas por CGT-A; no hay cifras suficientes para calcular totales autonómicos. Otras fuentes publican cifras provinciales diferentes. Los iconos proceden de las páginas o perfiles enlazados; los colores se inspiran en ellos y se ajustan para mejorar el contraste. APIA usa un color neutro porque su imagen está pendiente de verificación.</p><p>STEs-i publica otro recuento provisional con 97 representantes para ANPE y 39 para CCOO: <a href="https://www.stes.es/wp-content/uploads/2026/12/resultados-elecciones-2026.pdf" target="_blank" rel="noopener noreferrer">resumen estatal (PDF) ↗</a>.</p></div>
     </section>
   </main>
   <footer><div class="wrap footer-content"><span>ELECCIONES DOCENTES · ANDALUCÍA</span><span>Una primera ficha para entender la representación docente.</span></div></footer>
@@ -110,20 +110,20 @@
     const election = {
       total2022: 382, total2026: 394,
       unions: [
-        { name: "CSIF", old: 116, current: 128, color: "#006b52", url: "https://www.csif.es/es/portada/andalucia/educacion", icon: "csif.ico" },
-        { name: "ANPE", old: 78, current: 98, color: "#32896b", url: "https://anpeandalucia.es/", icon: "anpe.png" },
-        { name: "USTEA", old: 56, current: 67, color: "#61a37e", url: "https://educacion.ustea.org/", icon: "ustea.png" },
-        { name: "CCOO", old: 45, current: 37, color: "#c96358", url: "https://feandalucia.ccoo.es/", icon: "ccoo.png" },
-        { name: "ASADIÁN", old: 28, current: 25, color: "#8d82a8", url: "https://asadian.es/", icon: "asadian.png" },
-        { name: "SADIA", old: null, current: 14, color: "#b28d57", url: "https://www.sadiasindicato.org/", icon: "sadia.png" },
-        { name: "DxP", old: 7, current: 13, color: "#6886a0", url: "https://www.docentesxlapublica.com/", icon: "dxp.jpg" },
-        { name: "UGT", old: 26, current: 10, color: "#ca8671", url: "https://ugtserviciospublicosandalucia.es/index.php/ensenanza/ensenanza-publica", icon: "ugt.png" },
-        { name: "CGT", old: 15, current: 2, color: "#9b6c66", url: "https://cgtaeducacion.org/", icon: "cgt.png" },
-        { name: "APIA", old: 8, current: 0, color: "#866e56", url: "https://aso-apia.org/" },
-        { name: "CELE", old: 0, current: 0, color: "#577e74", url: "https://www.facebook.com/sindicatoCELECulturaLenguasEuropeas/", icon: "cele.jpg" },
-        { name: "CSTA", old: null, current: 0, color: "#577e74", url: "https://www.facebook.com/profile.php?id=100076012962219", icon: "csta.jpg" },
-        { name: "SIEP", old: 3, current: null, color: "#577e74", url: "https://siep.org/", icon: "siep.jpg" },
-        { name: "USO", old: 0, current: null, color: "#577e74", url: "https://feusoandalucia.es/", icon: "uso.png" }
+        { name: "CSIF", old: 116, current: 128, color: "#008050", url: "https://www.csif.es/es/portada/andalucia/educacion", icon: "csif.ico" },
+        { name: "ANPE", old: 78, current: 98, color: "#0080a8", url: "https://anpeandalucia.es/", icon: "anpe.png" },
+        { name: "USTEA", old: 56, current: 67, color: "#c02030", url: "https://educacion.ustea.org/", icon: "ustea.png" },
+        { name: "CCOO", old: 45, current: 37, color: "#d03010", url: "https://feandalucia.ccoo.es/", icon: "ccoo.png" },
+        { name: "ASADIÁN", old: 28, current: 25, color: "#367560", url: "https://asadian.es/", icon: "asadian.png" },
+        { name: "SADIA", old: null, current: 14, color: "#007d98", url: "https://www.sadiasindicato.org/", icon: "sadia.png" },
+        { name: "DxP", old: 7, current: 13, color: "#bd6200", url: "https://www.docentesxlapublica.com/", icon: "dxp.jpg" },
+        { name: "UGT", old: 26, current: 10, color: "#dc1030", url: "https://ugtserviciospublicosandalucia.es/index.php/ensenanza/ensenanza-publica", icon: "ugt.png" },
+        { name: "CGT", old: 15, current: 2, color: "#b00000", url: "https://cgtaeducacion.org/", icon: "cgt.png" },
+        { name: "APIA", old: 8, current: 0, color: "#65756c", url: "https://aso-apia.org/" },
+        { name: "CELE", old: 0, current: 0, color: "#bd593f", url: "https://www.facebook.com/sindicatoCELECulturaLenguasEuropeas/", icon: "cele.jpg" },
+        { name: "CSTA", old: null, current: 0, color: "#282224", url: "https://www.facebook.com/profile.php?id=100076012962219", icon: "csta.jpg" },
+        { name: "SIEP", old: 3, current: null, color: "#007d98", url: "https://siep.org/", icon: "siep.jpg" },
+        { name: "USO", old: 0, current: null, color: "#567c2d", url: "https://feusoandalucia.es/", icon: "uso.png" }
       ]
     };
     const pct = (value, total) => value / total * 100;
