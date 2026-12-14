@@ -118,15 +118,18 @@
     @media(max-width:450px){#mesa.card{padding:14px}#mesa .section-title{grid-template-columns:44px minmax(0,1fr)}#mesa .section-title .pill{grid-column:2;justify-self:start}.table-scene{grid-template-columns:1fr;padding:8px}.admin,.meeting{grid-column:1}.meeting{min-height:36px}.union{justify-content:center}.union img{width:22px;height:22px}}
     .dashboard,.overview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
     .dashboard>*,.overview>*{min-width:0}
-    .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(100%,320px);margin-inline:auto}
+    .summary-card{padding:4px 5px}
+    .summary-card strong{margin:2px 0;font-size:16px}
+    .summary-card p{line-height:1.3}
     .summary-heading,.summary-cards .small-note{grid-column:1/-1}
     .unions{grid-template-columns:repeat(5,minmax(44px,82px));justify-content:center}
     .union{justify-content:center}
     .dialog-content{touch-action:pan-y pinch-zoom}
     .dialog-content .table-scroll{touch-action:pan-x pan-y pinch-zoom}
     .row[data-union="DxP"] .bar:not(.previous):not(.zero):not(.unknown){box-shadow:inset 0 0 0 1px #824500}
-    @media(min-width:751px){.summary-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    @media(min-width:1200px){.dashboard.layout-columns{grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr)}.layout-columns .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout-columns .summary-heading,.layout-columns .summary-cards .small-note{grid-column:1/-1}}
+    @media(min-width:751px){.summary-cards{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,640px)}}
+    @media(min-width:1200px){.dashboard.layout-columns{grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr)}.layout-columns .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,360px)}.layout-columns .summary-heading,.layout-columns .summary-cards .small-note{grid-column:1/-1}}
     @media(max-width:1199px){.view-control{display:none}}
     @media(max-width:600px){
       .dashboard,.overview{gap:8px}
@@ -148,12 +151,10 @@
       .pact-note{font-size:11px;line-height:1.3}
       .pactometer details{margin-top:6px}
       .pactometer details summary{font-size:12px;line-height:1.3}
-      .summary-card{padding:7px 5px}
       .summary-card h3,.summary-card p{font-size:11px;line-height:1.3}
-      .summary-card strong{font-size:17px}
       .summary-cards .small-note{margin-top:4px;font-size:11px;line-height:1.4}
     }
-    @media(max-width:310px){.unions{grid-template-columns:repeat(3,minmax(44px,52px))}.nav-meta{flex-wrap:wrap}}
+    @media(max-width:302px){.unions{grid-template-columns:repeat(3,minmax(44px,52px))}.nav-meta{flex-wrap:wrap}}
   </style>
 </head>
 <body>
