@@ -104,6 +104,7 @@
     @container mesa-card (min-width:520px){#mesa .section-title{grid-template-columns:44px minmax(0,1fr) auto}#mesa .section-title .pill{grid-column:auto;justify-self:end}}
     #mesa.card{padding:20px}
     .table-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px;padding:12px}
+    .table-scene .admin,.table-scene .meeting{grid-column:1/-1}
     .admin{width:100%;min-width:0;justify-content:center;gap:6px;padding:7px 8px;font-size:11px}
     .admin img{width:28px;height:28px}
     .meeting{width:100%;height:auto;min-height:40px;margin:0;padding:8px;max-width:none;letter-spacing:.08em}
@@ -116,7 +117,7 @@
     .pact-note{margin-top:5px;font-size:11px;line-height:1.45}
     .pactometer details{margin-top:12px}
     @media(max-width:450px){#mesa.card{padding:14px}#mesa .section-title{grid-template-columns:44px minmax(0,1fr)}#mesa .section-title .pill{grid-column:2;justify-self:start}.table-scene{grid-template-columns:1fr;padding:8px}.admin,.meeting{grid-column:1}.meeting{min-height:36px}.union{justify-content:center}.union img{width:22px;height:22px}}
-    .dashboard,.overview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+    .dashboard,.overview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
     .dashboard>*,.overview>*{min-width:0}
     .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(100%,320px);margin-inline:auto}
     .summary-card{padding:4px 5px}
@@ -138,7 +139,6 @@
       #mesa .section-title h2{font-size:17px}
       #mesa .section-title .pill{grid-column:2;justify-self:start;padding:4px 7px;font-size:9px}
       .table-scene{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px;padding:6px}
-      .admin,.meeting{grid-column:auto}
       .admin{gap:4px;padding:4px;font-size:10px;line-height:1.2}
       .admin img{width:22px;height:22px}
       .meeting{min-height:32px;padding:4px;font-size:9px;letter-spacing:0}
@@ -155,6 +155,26 @@
       .summary-cards .small-note{margin-top:4px;font-size:11px;line-height:1.4}
     }
     @media(max-width:302px){.unions{grid-template-columns:repeat(3,minmax(44px,52px))}.nav-meta{flex-wrap:wrap}}
+    @media(max-width:600px){
+      .overview{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+      .summary-cards{grid-template-columns:minmax(0,1fr);width:100%}
+      #mesa.card{padding:8px}
+      #mesa .section-title{gap:2px}
+      #mesa .section-title h2{font-size:14px;overflow-wrap:anywhere}
+      #mesa .section-title .pill{grid-column:1/-1;justify-self:center;white-space:normal;text-align:center;padding:3px 6px}
+      .table-scene{grid-template-columns:minmax(0,1fr);gap:4px;padding:4px}
+      .admin{font-size:9px}
+      .admin img{width:20px;height:20px}
+      .meeting{min-height:26px;padding:3px}
+      .unions{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+      .union{flex-direction:row}
+      .pact-result{padding:6px 3px}
+      .pact-result output{font-size:12px}
+      .pact-note{font-size:10px;line-height:1.25}
+      .pactometer details summary{font-size:11px;line-height:1.25}
+      .summary-cards .small-note{font-size:10px;line-height:1.35}
+    }
+    @media(max-width:300px){.union{flex-direction:column}}
   </style>
 </head>
 <body>
