@@ -242,7 +242,7 @@
         { name: "CCOO", old: 45, current: 37, color: "#d03010", url: "https://feandalucia.ccoo.es/", icon: "ccoo.png" },
         { name: "ASADIÁN", old: 28, current: 25, color: "#367560", url: "https://asadian.es/", icon: "asadian.png" },
         { name: "SADIA", old: 0, current: 14, color: "#007d98", url: "https://www.sadiasindicato.org/", icon: "sadia.png" },
-        { name: "SADI", old: null, current: null, color: "#67756d" },
+        { name: "SADI", old: null, current: null, color: "#67756d", status: "Disuelto según FASE-CGT (2025)", url: "https://www.facebook.com/sadifederacion/" },
         { name: "DxP", old: 7, current: 13, color: "#bd6200", url: "https://www.docentesxlapublica.com/", icon: "dxp.jpg" },
         { name: "UGT", old: 26, current: 10, color: "#dc1030", url: "https://ugtserviciospublicosandalucia.es/index.php/ensenanza/ensenanza-publica", icon: "ugt.png" },
         { name: "CGT", old: 15, current: 2, color: "#b00000", url: "https://cgtaeducacion.org/", icon: "cgt.png" },
@@ -260,6 +260,7 @@
       CCOO: "Comisiones Obreras",
       ASADIÁN: "Asociación sindical docente",
       SADIA: "Sindicato Andaluz de Docentes, Interinos y Aspirantes",
+      SADI: "Sindicato Andaluz de Docentes Interinos",
       DxP: "Docentes por la Pública",
       UGT: "Unión General de Trabajadores",
       CGT: "Confederación General del Trabajo",
@@ -318,6 +319,7 @@
       CCOO: [["instagram","https://www.instagram.com/feccooand"],["facebook","https://www.facebook.com/feccooand/"],["x","https://x.com/feccooand"],["youtube","https://youtube.com/@feccooand"]],
       ASADIÁN: [["instagram","https://www.instagram.com/asadian_2022/"]],
       SADIA: [["instagram","https://www.instagram.com/sadia_sindicato_2025"],["facebook","https://www.facebook.com/share/1D8DJWnka1/"],["whatsapp","https://chat.whatsapp.com/Kl2qWkTgDj75riOyPar7jv","Comunidad de WhatsApp"],["telegram","https://t.me/+aQHYwdBIy340NDQ0","Grupo de Telegram"]],
+      SADI: [["facebook","https://www.facebook.com/sadifederacion/"]],
       DxP: [["instagram","https://www.instagram.com/docentesxlapublica/"],["facebook","https://www.facebook.com/docentesxlapublica"],["x","https://twitter.com/docentesxpublic"],["youtube","https://www.youtube.com/@SindicatoDxP"],["tiktok","https://www.tiktok.com/@docentesxlapublica","TikTok (calculadora DxP)"],["tiktok","https://www.tiktok.com/@docentes.x.la.pbl","TikTok (web de DxP)"],["whatsapp","https://wa.me/34638920494","WhatsApp 638 92 04 94","638 92 04 94"],["whatsapp","https://wa.me/34623009873","WhatsApp 623 00 98 73","623 00 98 73"],["whatsapp","https://wa.me/34623191885","WhatsApp 623 19 18 85","623 19 18 85"]],
       UGT: [["instagram","https://www.instagram.com/UGTEducaAnd"],["facebook","https://www.facebook.com/UGTEducaAnd"],["x","https://twitter.com/UGTEducaAnd"]],
       CGT: [["instagram","https://www.instagram.com/fasecgt/","Instagram de CGT Málaga"],["facebook","https://www.facebook.com/cgt.ensenanzamalaga","Facebook de CGT Málaga"]],
@@ -629,7 +631,7 @@
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${accessibleName}" title="${accessibleName}">${socialIcons[type]}${visible ? `<span class="social-phone">${visible}</span>` : ""}</a>`;
       }).join("");
       const affiliate = affiliateLinks[item.name];
-      const profile = item.name === "CELE" || item.name === "CSTA";
+      const profile = item.name === "CELE" || item.name === "CSTA" || item.name === "SADI";
       activeUnion = item;
       const displayedRows = [...rows.querySelectorAll(".row")];
       const position = displayedRows.findIndex(row => row.dataset.union === item.name);
@@ -643,6 +645,7 @@
       document.getElementById("dialog-content").innerHTML = `<div class="dialog-union">${item.icon ? `<div class="dialog-logo${["ASADIÁN", "SIEP"].includes(item.name) ? " wide" : ""}${item.name === "SIEP" ? " siep" : ""}${item.name === "DxP" ? " dxp" : ""}${item.name === "CSTA" ? " csta" : ""}"><img src="assets/sindicatos/${item.icon}" alt="Logotipo de ${item.name}"></div>` : `<span class="dialog-note">Logotipo no verificado</span>`}<div>${social.length ? `<div class="dialog-socials" role="group" aria-label="Redes sociales y contactos de ${item.name}">${socialMarkup}</div>` : ""}<div class="dialog-contacts">${!profile ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">Web oficial ↗</a>` : ""}${contactPages[item.name] ? `<a href="${contactPages[item.name]}" target="_blank" rel="noopener noreferrer">Contacto ↗</a>` : ""}${affiliate ? `<a class="affiliate" href="${affiliate}" target="_blank" rel="noopener noreferrer">${item.name === "ASADIÁN" ? "Asociarse a" : "Afiliarse a"} ${item.name} ↗</a>` : ""}</div>${!affiliate ? `<div class="dialog-note">Enlace de afiliación no verificado.</div>` : ""}${!social.length ? `<div class="dialog-note">Redes sociales no verificadas.</div>` : ""}</div></div>
         ${item.name === "DxP" ? `<p class="dialog-note">La web del sindicato y la calculadora de DxP enlazan perfiles de TikTok diferentes.</p>` : ""}
         ${item.name === "CGT" ? `<p class="dialog-note">Los perfiles mostrados son de la sede de Málaga; consulta el enlace de contacto para otras provincias.</p>` : ""}
+        ${item.name === "SADI" ? `<p class="dialog-note">La página de <a href="https://www.facebook.com/sadifederacion/" target="_blank" rel="noopener noreferrer">SADI Federación</a> se identifica como Sindicato Andaluz de Docentes Interinos, como también lo hacía <a href="https://www.diariodesevilla.es/andalucia/docentes-interinos-Ejecutivo-andaluz-precarizarles_0_375263110.html" target="_blank" rel="noopener noreferrer">Diario de Sevilla en 2010</a>. <a href="https://cgtaeducacion.org/quienes-estan-se-quedan-2/" target="_blank" rel="noopener noreferrer">FASE-CGT (20/02/2025)</a> afirma que organizaciones como SADI «se han disuelto en el tiempo»; es una fuente sindical no oficial y no indica fecha de disolución. No se reproduce el logotipo porque no se ha localizado una licencia de reutilización.</p>` : ""}
         ${year === "2014" ? `<p class="dialog-note">Almería: <a href="https://drive.google.com/file/d/0ByIQa5NkW_gwWEI4ZVlEN3BEb0E/view?resourcekey=0-ZCnTbB3NhrTIMPFE-aj5RA" target="_blank" rel="noopener noreferrer">recuento provisional de votos ↗</a>, con posibles errores y discrepancias. Delegados según <a href="https://actualidadeducativa.es/wp-content/uploads/2015/03/DATOS-ELECCIONES-SINDICALES-E.-PUBLICA.pdf" target="_blank" rel="noopener noreferrer">tabla de 2014 ↗</a>; autonómicos según <a href="http://pordignidad.org/wp-content/uploads/2015/06/DEFINITIVA_resultado_elec_sindi_Junio2015.pdf" target="_blank" rel="noopener noreferrer">STEs-i ↗</a>.</p>` : ""}
         ${year === "1998" ? `<p class="dialog-note">El <a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/anuario/anuario03/pub/anuario03cap18.pdf" target="_blank" rel="noopener noreferrer">Anuario Estadístico de Andalucía 2003, cuadro 18.1.17 ↗</a> presenta el año 1998/1999 y la columna «Personal docente no universitario». La suma autonómica de las seis candidaturas identificadas es 298; no es un total impreso. El cuadro no ofrece desglose provincial.${isProvince ? " Por eso no se muestra una cifra provincial." : ""} CSI-CSIF aparece como CSIF para continuidad de la serie.</p>` : ""}
         ${year === "2006" ? `<p class="dialog-note">Reparto por provincias según las columnas de 2006 del <a href="https://www.ccoo.es/3cc64a148e675d11fc198b724223aad7000063.pdf" target="_blank" rel="noopener noreferrer">informe de CCOO ↗</a>. El total de 326 se calcula sumando sus ocho categorías; SADI (histórico) se mantiene separado de SADIA y «Otros» no se asigna a sindicatos concretos.</p>` : ""}
@@ -864,7 +867,7 @@
       const previousLabel = previousAbsent ? '<span aria-hidden="true">-----</span><span class="sr-only">No se presentó</span>' : previousCount === null ? "Sin datos" : `<strong>${previousCount}</strong><span class="sr-only"> delegados</span> · ${formatPct(previousPercentage)}`;
       const previousLine = previousYear ? `<span class="bar-line"><span class="bar-year">${displayedPreviousYear}</span><span class="bar-track" aria-hidden="true"><span class="bar previous${barClass(previousPercentage)}" style="--width:${previousPercentage === null ? 0 : previousPercentage / scale * 100}%"></span></span><span class="values">${previousLabel}</span></span>` : `<span class="bar-line"><span class="bar-year">Anterior</span><span class="values">Sin comparación</span></span>`;
       const candidacy = absent ? "" : year === "1998" && isProvince ? "Sin desglose provincial" : didRun(item, scope, year) ? (count === 0 ? "Sin delegados" : "") : "Sin datos de candidatura";
-      row.innerHTML = `${icon}<span class="row-main"><span class="row-header"><span class="row-name">${unionName(item)}</span><span class="detail-button" aria-hidden="true">Ver detalle</span></span>${barLine}${previousLine}${candidacy ? `<span class="candidacy-status">${candidacy}</span>` : ""}</span>`;
+      row.innerHTML = `${icon}<span class="row-main"><span class="row-header"><span class="row-name">${unionName(item)}</span><span class="detail-button" aria-hidden="true">Ver detalle</span></span>${item.status ? `<span class="candidacy-status">${item.status}</span>` : ""}${barLine}${previousLine}${candidacy ? `<span class="candidacy-status">${candidacy}</span>` : ""}</span>`;
       row.querySelector("img")?.addEventListener("error", event => event.currentTarget.remove());
       row.addEventListener("click", event => showUnionDetails(item, event.currentTarget));
       rows.appendChild(row);
