@@ -153,14 +153,14 @@
       <div class="chart-controls"><div class="legend"><span class="key"><i class="swatch"></i> <span id="legend-year">2026</span> · colores de cada sindicato</span><span class="key"><i class="swatch old"></i> <span id="legend-previous-year">2022</span> · comparación</span><span class="key" id="threshold-legend"><i class="threshold-key"></i> Referencia del 10 %</span></div></div>
       <p class="chart-foot" id="chart-foot"></p>
       <div class="trend" aria-labelledby="trend-title">
-        <h3 id="trend-title">Evolución de delegados</h3>
+        <h3 id="trend-title">Evolución de delegados · Mesa Sectorial actual</h3>
         <p class="trend-note" id="trend-selection"></p>
         <ul class="trend-legend" id="trend-legend" aria-label="Sindicatos representados"></ul>
         <svg id="trend-chart" viewBox="0 0 600 260" role="img" aria-labelledby="trend-chart-title trend-chart-description"></svg>
         <div class="table-scroll trend-table" role="region" aria-label="Datos de evolución de delegados" tabindex="0">
           <table><thead><tr><th scope="col">Sindicato</th><th scope="col">1998/99</th><th scope="col">2006</th><th scope="col">2010</th><th scope="col">2014</th><th scope="col">2018</th><th scope="col">2022</th><th scope="col">2026</th></tr></thead><tbody id="trend-values"></tbody></table>
         </div>
-        <p class="trend-note">Eje horizontal: año · Eje vertical: delegados. Las líneas se interrumpen cuando faltan datos. «Sin datos» no equivale a cero; las candidaturas que no se presentaron no se representan como cero. Las fuentes y sus discrepancias se detallan a continuación.</p>
+        <p class="trend-note">Eje horizontal: año · Eje vertical: delegados. Se muestran CSIF, ANPE, USTEA, CCOO y UGT, integrantes de la Mesa Sectorial actual; esto no presupone que la composición de mesas anteriores fuera la misma. Las líneas se interrumpen cuando faltan datos. «Sin datos» no equivale a cero; las candidaturas que no se presentaron no se representan como cero. Las fuentes y sus discrepancias se detallan a continuación.</p>
       </div>
       <p class="scope-sources">Delegados provisionales: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026 ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 ↗</a>. Votos: <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026 ↗</a> · <a href="https://educacion.ustea.org/wp-content/uploads/2022/12/datosprovinciales-1.pdf" target="_blank" rel="noopener noreferrer">USTEA 2022 ↗</a>. Candidaturas: <a href="https://cgtaeducacion.org/candidaturas-para-las-elecciones-sindicales-docentes-de-cgt-2022/" target="_blank" rel="noopener noreferrer">CGT 2022 ↗</a>. Constitución posterior a 2022: <a href="https://www.juntadeandalucia.es/boja/2025/182/33" target="_blank" rel="noopener noreferrer">SADIA ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">CELE ↗</a>.</p>
       <p class="scope-sources">Delegados 2018: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_delegados_2018_t1543965599_1_1.pdf" target="_blank" rel="noopener noreferrer">reparto provisional de ANPE ↗</a> y <a href="https://www.csif.es/uploads/articulo/archivosAdjuntos/65c74b86c1b24.pdf" target="_blank" rel="noopener noreferrer">tabla de CSIF ↗</a>. Ambas suman 372, pero discrepan: ANPE atribuye 67 delegados a ANPE y 63 a USTEA; CSIF, 68 y 62 respectivamente. Se conserva la serie de ANPE. ANPE agrupa ocho delegados en «Otros» y menciona DxP en Almería y SIEP en Córdoba: se atribuyen los cinco de Almería y los tres de Córdoba respectivamente y se infieren sus totales autonómicos, pues agotan ese grupo. <a href="https://www.ideal.es/almeria/almeria/csif-gana-tercera-20181206225034-ntvo.html" target="_blank" rel="noopener noreferrer">Ideal confirma cinco para DxP en Almería ↗</a>. La noticia afirma que era su primera participación, pero el recuento provisional de Almería de 2014 ya incluye votos para DxP.</p>
@@ -762,25 +762,25 @@
       }
       dialogOpener?.focus();
     });
-    function renderTrend(displayedUnions) {
+    function renderTrend() {
       const scope = scopeSelect.value;
       const selectedYear = yearSelect.value;
       const years = ["1998", "2006", "2010", "2014", "2018", "2022", "2026"];
       const styles = ["", "12 5", "3 4", "12 4 3 4", "20 5"];
-      const series = displayedUnions.filter(item => !didNotRun(item, selectedYear) && delegatesForYear(item, scope, selectedYear) > 0).slice(0, 5).map((item, index) => ({
+      const series = pactUnions.filter(item => delegatesForYear(item, scope, selectedYear) !== null).map((item, index) => ({
         item, dash: styles[index], values: years.map(year => didNotRun(item, year) ? null : delegatesForYear(item, scope, year))
       }));
       const ceiling = Math.max(4, Math.ceil(Math.max(0, ...series.flatMap(({ values }) => values.filter(value => value !== null))) / 4) * 4);
       const scopeLabel = scope === "andalucia" ? "Andalucía" : provinces[scope];
       document.getElementById("trend-selection").textContent = series.length
-        ? `Hasta cinco sindicatos con más delegados en ${scopeLabel} en ${yearLabel(selectedYear)}; los empates siguen el orden del listado inferior.`
-        : `Sin datos de delegados para seleccionar sindicatos en ${scopeLabel} en ${yearLabel(selectedYear)}.`;
+        ? `Cinco integrantes actuales de la Mesa Sectorial, con resultados en ${scopeLabel}; no se presupone que integraran las mesas de elecciones anteriores.`
+        : `Sin datos de delegados de los integrantes actuales de la Mesa Sectorial en ${scopeLabel} en ${yearLabel(selectedYear)}.`;
       document.getElementById("trend-legend").innerHTML = series.map(({ item, dash }) =>
         `<li title="${unionName(item)}"><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="0" x2="30" y1="6" y2="6" stroke="${item.color}" stroke-width="3" stroke-dasharray="${dash}"/></svg>${item.name}</li>`).join("");
       const chart = document.getElementById("trend-chart");
       chart.hidden = !series.length;
       document.querySelector(".trend-table").hidden = !series.length;
-      let markup = `<title id="trend-chart-title">Evolución de delegados en ${scopeLabel}</title><desc id="trend-chart-description">Comparación de los sindicatos con más delegados en ${yearLabel(selectedYear)}. Los valores detallados figuran en la tabla siguiente.</desc>`;
+      let markup = `<title id="trend-chart-title">Evolución de los sindicatos de la Mesa Sectorial actual en ${scopeLabel}</title><desc id="trend-chart-description">Serie histórica de CSIF, ANPE, USTEA, CCOO y UGT, integrantes actuales de la Mesa Sectorial. Esto no implica que la composición de las mesas anteriores fuera la misma. Los valores detallados figuran en la tabla siguiente.</desc>`;
       const chartX = year => 68 + ((year === "1998" ? 1998.5 : Number(year)) - 1998.5) / (2026 - 1998.5) * 510;
       for (let i = 0; i <= 4; i++) {
         const y = 216 - i * 48;
@@ -875,7 +875,7 @@
       tr.innerHTML = `<td>${label}</td><td>${absent ? "No se presentó" : count === null ? "Sin datos" : count}</td><td>${percentage === null ? "—" : formatPct(percentage)}</td><td>${previousAbsent ? "No se presentó" : previousCount === null ? "Sin datos" : previousCount}</td><td>${previousPercentage === null ? "—" : formatPct(previousPercentage)}</td>`;
       table.appendChild(tr);
       });
-      renderTrend(displayedUnions);
+      renderTrend();
     }
     function restoreFromUrl() {
       const params = new URLSearchParams(location.search);
