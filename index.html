@@ -46,9 +46,9 @@
     .row.not-running{padding:10px;border:1px solid #c8d0ca;border-radius:10px;background:#eef0ee;color:#46524b}.row.not-running:hover{background:#e5e9e5}.not-running .union-icon img{filter:none;opacity:1}.not-running .row-name{color:#46524b}.not-running .bar-track{background:#d7ded9}.not-running .bar-track:after{border-color:#89958d}.not-running .detail-button{background:#f8faf8;border-color:#aab7ad;color:#46524b}.not-running .candidacy-status{grid-column:2 / -1;justify-self:center;display:inline-block;margin:0;padding:4px 8px;border:1px solid #b7c1b9;border-radius:999px;background:#e2e7e3;color:#46524b;text-align:center;font-weight:700}.bar.previous{background:#899b92}.chart-foot{border-top:1px solid #edf1ec;padding-top:16px;margin-top:20px;color:#76857a;font-size:11px;line-height:1.6}
     .participation-chart{max-width:620px;margin-top:20px;display:grid;gap:12px}.participation-row{display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:4px 10px;font-size:12px}.participation-track{height:12px;background:#e5e7e7;border-radius:4px;overflow:hidden}.participation-fill{height:100%;width:42.96%;background:#505a5a;border-radius:4px}.participation-fill.hypothetical{width:48.5%;background:repeating-linear-gradient(90deg,#515b5b 0 12px,#b7c1bf 12px 19px)}.participation-value{text-align:right}.participation-label{grid-column:2 / -1;color:#4f6259;font-size:11px}.participation-scale{display:flex;justify-content:space-between;margin:4px 86px 0 62px;color:#60716b;font-size:10px}.participation-method{max-width:780px;font-size:12px;line-height:1.65;color:#50645c;margin:15px 0 0}.participation-method a{color:#187253;text-underline-offset:3px}
     .participation-details summary{display:flex;align-items:center;gap:8px;list-style:none}.participation-details summary::-webkit-details-marker{display:none}.method-arrow{width:16px;height:16px;flex:none;transition:transform .2s ease}.participation-details[open] .method-arrow{transform:rotate(90deg)}
-    .trend{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.trend h3{margin:0 0 8px;font-size:18px}.trend svg{display:block;width:100%;max-width:700px;height:auto;margin-top:12px;color:var(--muted)}.trend-grid{stroke:var(--line);stroke-width:1}.trend-axis{fill:currentColor;font-size:18px}.trend-point{stroke:var(--surface,#fff);stroke-width:2}.trend-note{color:var(--muted);font-size:11px;line-height:1.5}.trend-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:12px;font-weight:700}.trend-legend li{display:flex;align-items:center;gap:6px}.trend .trend-legend svg{width:30px;height:12px;margin:0;flex:none}.trend-table{margin-top:12px}.trend-table table{min-width:500px;font-size:12px}
+    .trend-card{margin-top:20px;text-align:center}.trend{max-width:860px;margin:0 auto}.trend h2{margin:0 auto 8px}.trend-chart-wrap{position:relative;width:min(100%,700px);margin:12px auto 0}.trend-chart-wrap svg{display:block;width:100%;height:auto;margin:0;color:var(--muted)}.trend-grid{stroke:var(--line);stroke-width:1}.trend-axis{fill:currentColor;font-size:18px}.trend-line{fill:none;stroke-width:3;pointer-events:stroke;cursor:pointer}.trend-line:focus-visible{outline:none;stroke-width:6}.trend-point{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:2}.trend-point:focus-visible{outline:none;stroke:#d69a20;stroke-width:3}.trend-point-marker{pointer-events:none;stroke:var(--surface,#fff);stroke-width:2}.trend-tooltip{position:absolute;z-index:2;max-width:min(280px,calc(100vw - 48px));padding:8px 10px;border:1px solid #dce4da;border-radius:8px;background:#142d2a;color:#fff;font-size:12px;font-weight:650;line-height:1.4;text-align:left;box-shadow:0 4px 16px #142d2a33;pointer-events:none;transform:translate(-50%,calc(-100% - 10px))}.trend-tooltip[data-placement="below"]{transform:translate(-50%,10px)}.trend-note{color:var(--muted);font-size:11px;line-height:1.6}.trend-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:12px;font-weight:700}.trend-legend li{display:flex;align-items:center;gap:6px}.trend-legend svg{width:30px;height:12px;margin:0;flex:none}.trend-details{max-width:780px;margin:16px auto 0;text-align:left}.trend-details summary{padding:9px 0}.trend-details .trend-note{margin:8px 0}.trend-table{margin-top:12px}.trend-table table{min-width:500px;font-size:12px}.trend-vote-table{margin-top:12px}.trend-vote-table caption{margin-bottom:8px;color:var(--muted);font-weight:700;text-align:left}.result-notes{margin-top:16px}.result-notes summary{padding:9px 0}.result-notes .chart-foot{margin:0}
     .columns{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .view-control{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:700}.layout-button,.mesa-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:9px;background:var(--surface,#fff);color:var(--ink);cursor:pointer}.layout-button[aria-pressed="true"]{background:#dceee0;border-color:#548b6b;color:#174e37}.layout-button svg,.mesa-toggle svg{width:21px;height:21px}.dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}.summary-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}.summary-heading,.summary-cards .small-note{grid-column:1 / -1}.summary-heading{margin:0 0 2px;color:var(--muted);font-size:11px;font-weight:750}.summary-card{display:flex;flex-direction:column;justify-content:center;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#f8faf7}.summary-card h3{margin:0;color:var(--muted);font-size:11px;font-weight:700}.summary-card strong{display:block;margin:3px 0;font-size:19px;line-height:1.15}.summary-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}#mesa{position:relative}#mesa .section-title{justify-content:center;flex-wrap:wrap;text-align:center;padding-left:44px}.mesa-toggle{position:absolute;left:16px;top:16px}.mesa-toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
+    .view-control{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:700}.layout-button,.mesa-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:9px;background:var(--surface,#fff);color:var(--ink);cursor:pointer}.layout-button[aria-pressed="true"]{background:#dceee0;border-color:#548b6b;color:#174e37}.layout-button svg,.mesa-toggle svg{width:21px;height:21px}.dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}.summary-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}.summary-heading,.summary-cards .small-note{grid-column:1 / -1}.summary-heading{margin:0 0 2px;color:var(--muted);font-size:11px;font-weight:750}.summary-card{display:flex;flex-direction:column;justify-content:center;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#f8faf7}.summary-card h3{margin:0;color:var(--muted);font-size:11px;font-weight:700}.summary-card strong{display:block;margin:3px 0;font-size:19px;line-height:1.15}.summary-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}#mesa{position:relative}#mesa .section-title{flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:44px 0 0}.mesa-toggle{position:absolute;left:16px;top:16px}.mesa-toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
     .pill{font-size:10px;font-weight:800;color:#966728;background:#fbf4e3;border:1px solid #f3e5c4;border-radius:99px;padding:6px 9px;white-space:nowrap}
     .table-scene{display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:24px;background:#f4f8f2;border:1px solid #e4ede1;border-radius:14px;padding:20px;text-align:center}
     .admin{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #dce8da;border-radius:8px;padding:9px 18px;font-size:12px;font-weight:750;text-align:left}.admin img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;flex:none}
@@ -85,7 +85,7 @@
     [data-theme="dark"] summary,[data-theme="dark"] .sources a,[data-theme="dark"] .dialog-content a{color:#93ddb0}
     [data-theme="dark"] .dialog-contacts .affiliate{background:#65c590;color:#10271b}
     [data-theme="dark"] .dialog-socials a{background:#2b4235;border-color:#658673;color:#d4ead4}[data-theme="dark"] .dialog-socials a:hover{background:#3a5946}[data-theme="dark"] .layout-button,[data-theme="dark"] .mesa-toggle{background:#1c2b24;color:#edf5ee}[data-theme="dark"] .layout-button[aria-pressed="true"]{background:#385a46;border-color:#80c69b}
-    [data-theme="dark"] .trend-controls select{background:#1c2b24;color:#edf5ee}
+    [data-theme="dark"] .trend-controls select{background:#1c2b24;color:#edf5ee}[data-theme="dark"] .trend-tooltip{background:#edf5ee;color:#142d2a;border-color:#587365}
     [data-theme="dark"] .credit-area{background:linear-gradient(135deg,#064e3b,#022c22)}[data-theme="dark"] .credit-area::after{background:linear-gradient(to bottom,#101a16,transparent)}[data-theme="dark"] .credit-wave{opacity:.34}[data-theme="dark"] .credit-card{background:#1c2b24;border-color:#55715e;color:#edf5ee}[data-theme="dark"] .credit-repo,[data-theme="dark"] .credit-social{background:#2b4235;border-color:#658673;color:#eef8ef}[data-theme="dark"] .credit-repo:hover,[data-theme="dark"] .credit-social:hover{background:#3a5946}
     [data-theme="dark"] .participation-track{background:#38433f}[data-theme="dark"] .participation-fill{background:#d7dfdc}[data-theme="dark"] .participation-fill.hypothetical{background:repeating-linear-gradient(90deg,#d3ded9 0 12px,#758780 12px 19px)}[data-theme="dark"] .participation-label,[data-theme="dark"] .participation-method{color:#d1ddd4}[data-theme="dark"] .participation-method a{color:#93ddb0}
     @media(min-width:751px){.summary-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -151,25 +151,58 @@
         <div class="rows" id="rows"></div><div class="axis" aria-hidden="true"><span></span><div class="axis-scale"><span>0 %</span><span>10 %</span><span>20 %</span><span>30 %</span><span>40 %</span></div><span></span></div>
       </div>
       <div class="chart-controls"><div class="legend"><span class="key"><i class="swatch"></i> <span id="legend-year">2026</span> · colores de cada sindicato</span><span class="key"><i class="swatch old"></i> <span id="legend-previous-year">2022</span> · comparación</span><span class="key" id="threshold-legend"><i class="threshold-key"></i> Referencia del 10 %</span></div></div>
-      <p class="chart-foot" id="chart-foot"></p>
-      <div class="trend" aria-labelledby="trend-title">
-        <h3 id="trend-title">Evolución de delegados · Mesa Sectorial actual</h3>
-        <p class="trend-note" id="trend-selection"></p>
-        <ul class="trend-legend" id="trend-legend" aria-label="Sindicatos representados"></ul>
-        <svg id="trend-chart" viewBox="0 0 600 260" role="img" aria-labelledby="trend-chart-title trend-chart-description"></svg>
-        <div class="table-scroll trend-table" role="region" aria-label="Datos de evolución de delegados" tabindex="0">
-          <table><thead><tr><th scope="col">Sindicato</th><th scope="col">1998/99</th><th scope="col">2006</th><th scope="col">2010</th><th scope="col">2014</th><th scope="col">2018</th><th scope="col">2022</th><th scope="col">2026</th></tr></thead><tbody id="trend-values"></tbody></table>
-        </div>
-        <p class="trend-note">Eje horizontal: año · Eje vertical: delegados. Se muestran CSIF, ANPE, USTEA, CCOO y UGT, integrantes de la Mesa Sectorial actual; esto no presupone que la composición de mesas anteriores fuera la misma. Las líneas se interrumpen cuando faltan datos. «Sin datos» no equivale a cero; las candidaturas que no se presentaron no se representan como cero. Las fuentes y sus discrepancias se detallan a continuación.</p>
-      </div>
-      <p class="scope-sources">Delegados provisionales: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026 ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 ↗</a>. Votos: <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026 ↗</a> · <a href="https://educacion.ustea.org/wp-content/uploads/2022/12/datosprovinciales-1.pdf" target="_blank" rel="noopener noreferrer">USTEA 2022 ↗</a>. Candidaturas: <a href="https://cgtaeducacion.org/candidaturas-para-las-elecciones-sindicales-docentes-de-cgt-2022/" target="_blank" rel="noopener noreferrer">CGT 2022 ↗</a>. Constitución posterior a 2022: <a href="https://www.juntadeandalucia.es/boja/2025/182/33" target="_blank" rel="noopener noreferrer">SADIA ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">CELE ↗</a>.</p>
-      <p class="scope-sources">Delegados 2018: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_delegados_2018_t1543965599_1_1.pdf" target="_blank" rel="noopener noreferrer">reparto provisional de ANPE ↗</a> y <a href="https://www.csif.es/uploads/articulo/archivosAdjuntos/65c74b86c1b24.pdf" target="_blank" rel="noopener noreferrer">tabla de CSIF ↗</a>. Ambas suman 372, pero discrepan: ANPE atribuye 67 delegados a ANPE y 63 a USTEA; CSIF, 68 y 62 respectivamente. Se conserva la serie de ANPE. ANPE agrupa ocho delegados en «Otros» y menciona DxP en Almería y SIEP en Córdoba: se atribuyen los cinco de Almería y los tres de Córdoba respectivamente y se infieren sus totales autonómicos, pues agotan ese grupo. <a href="https://www.ideal.es/almeria/almeria/csif-gana-tercera-20181206225034-ntvo.html" target="_blank" rel="noopener noreferrer">Ideal confirma cinco para DxP en Almería ↗</a>. La noticia afirma que era su primera participación, pero el recuento provisional de Almería de 2014 ya incluye votos para DxP.</p>
-      <p class="scope-sources">Delegados 2006 y 2010: <a href="https://www.ccoo.es/3cc64a148e675d11fc198b724223aad7000063.pdf" target="_blank" rel="noopener noreferrer">informe de CCOO (PDF) ↗</a> y <a href="https://documentos.anpe.es/docs/revistas/anpe_538_t1506962115_20_b.pdf" target="_blank" rel="noopener noreferrer">tablas de ANPE (PDF) ↗</a>. En 2006 se muestran los seis sindicatos actuales y SADI (histórico) con cifras identificables en CCOO; el total 326 suma sus ocho categorías, incluido «Otros» (30), no atribuido a sindicatos concretos. STEs corresponde a USTEA. Para 2010 se usan el total y el desglose de los cinco sindicatos principales de ANPE (360; provincias incluidas); CGT (16) se toma del cuadro provincial de CCOO. Las fuentes discrepan: ANPE da 46 a UGT y 360 en total, mientras CCOO da 45 a UGT y sus ocho categorías suman 362 (en Almería, 39 en ANPE y 41 en CCOO). CCOO identifica además SADI (4) y «Otros» (36); su dato autonómico de SADI se mantiene separado de SADIA, pero no se combina con el reparto provincial de ANPE, que no cuadra con las provincias de CCOO. No se reparte el grupo «Otros» de ANPE (53) entre candidaturas no verificadas. CCOO cifra a CSIF en 90 en 2010; su <a href="https://www.csif.es/es/articulo/andalucia/educacion/39418" target="_blank" rel="noopener noreferrer">nota de 2018 ↗</a> infiere 91 al decir que obtuvo doce más que en 2010. Para 2014, las sumas autonómicas de STEs-i son 356 en 2014 y 360 en 2010; «Otros» agrupa 55 y 52 delegados, sin atribución individual. Las cifras provinciales de 2014 proceden de <a href="https://actualidadeducativa.es/wp-content/uploads/2015/03/DATOS-ELECCIONES-SINDICALES-E.-PUBLICA.pdf" target="_blank" rel="noopener noreferrer">otra fuente ↗</a>, cuyos totales suman 347, no 356. <a href="https://www.europapress.es/andalucia/noticia-csif-gana-tercera-vez-consecutiva-elecciones-sindicales-ensenanza-publica-andalucia-20181204231831.html" target="_blank" rel="noopener noreferrer">Europa Press también sitúa a CSIF en 91 en 2010 ↗</a>.</p>
-      <p class="scope-sources">Delegados 1998/1999: <a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/anuario/anuario03/pub/anuario03cap18.pdf" target="_blank" rel="noopener noreferrer">Anuario Estadístico de Andalucía 2003, cuadro 18.1.17 (PDF) ↗</a>, columna «Personal docente no universitario». La fuente da ANPE 62, CCOO 73, CGT 18, CSI-CSIF 58, USTEA 43 y UGT 44; la suma identificada es 298, no un total impreso. CSI-CSIF se muestra como CSIF para continuidad de la serie. No hay desglose provincial. El Anuario también registra 77.541 electores y 58,84 % de participación, junto a 43.924 votos a candidaturas y 1.435 en blanco; la suma de estos últimos (45.359) queda 266 por debajo de los aproximadamente 45.625 votos que implicaría el porcentaje. Se conserva la participación publicada y no se infiere un total de votantes. No se incorporan las tablas de la Consejería de Empleo: la 8 acumula representantes por actividad y provincia durante 2001–2004, no una elección docente de 2001 o 2004; la 9 ofrece una serie anual del conjunto de sectores. ANPE aparece en la columna L, que significa Administración Pública, Defensa y Seguridad Social Obligatoria; M es Educación, pero no separa al personal docente público no universitario. <a href="https://www.juntadeandalucia.es/export/drupaljda/10_83_1.pdf" target="_blank" rel="noopener noreferrer">Estadísticas de elecciones a representantes de trabajadores de Andalucía, año 2004 (PDF) ↗</a>.</p>
-      <p class="scope-sources" id="almeria-2014-source" hidden>Almería 2014: <a href="https://drive.google.com/file/d/0ByIQa5NkW_gwWEI4ZVlEN3BEb0E/view?resourcekey=0-ZCnTbB3NhrTIMPFE-aj5RA" target="_blank" rel="noopener noreferrer">recuento provisional por mesas facilitado ↗</a>: 3 867 votos emitidos y censo de 9 319 (41,50 %). El documento advierte posibles errores y recoge estimaciones alternativas de 470 votos para DxP y 206 para APIA, frente a los totales de 479 y 220 usados aquí. Los delegados de los cinco sindicatos desglosados y el total de 34 proceden de <a href="https://actualidadeducativa.es/wp-content/uploads/2015/03/DATOS-ELECCIONES-SINDICALES-E.-PUBLICA.pdf" target="_blank" rel="noopener noreferrer">esta otra tabla ↗</a>; los dos restantes figuran como «Otros».</p>
-      <p class="scope-sources">No hemos localizado listas oficiales completas de candidaturas de 2022 ni 2026 para ninguna de las ocho provincias; las fuentes disponibles son parciales. Solo marcamos como no presentados a SADIA y CELE antes de 2026, constituidos después.</p>
+      <details class="result-notes"><summary>Notas sobre resultados provisionales y porcentajes</summary><p class="chart-foot" id="chart-foot"></p></details>
     </section>
     </div>
+    <section class="card trend-card" id="trend" aria-labelledby="trend-title">
+      <div class="trend">
+        <h2 id="trend-title">Evolución de delegados · Mesa Sectorial</h2>
+        <ul class="trend-legend" id="trend-legend" aria-label="Sindicatos representados"></ul>
+        <div class="trend-chart-wrap">
+          <svg id="trend-chart" viewBox="0 0 600 260" role="group" aria-labelledby="trend-chart-title trend-chart-description"></svg>
+          <div class="trend-tooltip" id="trend-tooltip" role="tooltip" hidden></div>
+        </div>
+        <details class="trend-details">
+          <summary>Tabla de evolución (1998/99–2026)</summary>
+          <p class="trend-note" id="trend-table-caption"></p>
+          <div class="table-scroll trend-table" role="region" aria-label="Datos de evolución de delegados" tabindex="0">
+            <table><thead><tr><th scope="col">Sindicato</th><th scope="col">1998/99</th><th scope="col">2006</th><th scope="col">2010</th><th scope="col">2014</th><th scope="col">2018</th><th scope="col">2022</th><th scope="col">2026</th></tr></thead><tbody id="trend-values"></tbody></table>
+          </div>
+        </details>
+        <details class="trend-details">
+          <summary>Cómo leer el gráfico y quiénes aparecen</summary>
+          <p class="trend-note" id="trend-description"></p>
+          <p class="trend-note">Eje horizontal: año · eje vertical: delegados. Las líneas se interrumpen cuando faltan datos. «Sin datos» no equivale a cero; las candidaturas que no se presentaron no se representan como cero. El selector de ámbito de resultados también controla el alcance provincial o autonómico de este gráfico.</p>
+          <p class="trend-note">La composición documentada de la Mesa no se reconstruye únicamente a partir de resultados electorales. La Ley 9/1987, aplicable en 2006, reconocía una vía del 10 % sectorial y también la legitimidad de sindicatos más representativos; el TREBEP vigente mantiene más de una vía. El umbral es orientativo: no acredita por sí solo pertenencia ni permite afirmar que un sindicato por debajo quedara excluido. Se conservan los cinco sindicatos con presencia documentada aunque no alcancen ese umbral en todos los años. Para SADI se dibuja una línea discontinua como estimación: obtuvo 42 de 326 delegados en 2006 (12,9 % sobre la suma de las ocho categorías del informe de CCOO), lo que podía darle legitimidad para participar, pero no prueba que efectivamente integrara la Mesa. La serie y sus cifras tampoco permiten trasladar ese umbral de forma idéntica a todos los años.</p>
+          <p class="trend-note">CGT no se incluye en la serie de la Mesa: obtuvo 12 de 326 delegados en 2006; en 2010 las fuentes discrepan entre 360 y 362 delegados totales, pero sus 16 quedan por debajo del 10 % bajo ambos recuentos. En 1998 constan 18 delegados sin un total fiable para calcular el umbral, y no se ha localizado documentación que confirme su presencia en la Mesa. Esto no demuestra que nunca perteneciera a ella. Para otros años y organizaciones también hay lagunas documentales.</p>
+        </details>
+        <details class="trend-details">
+          <summary>Fuentes y discrepancias (1998/99–2026)</summary>
+          <p class="scope-sources"><strong>Composición documentada:</strong> el <a href="https://www.juntadeandalucia.es/boja/2008/28/37" target="_blank" rel="noopener noreferrer">BOJA de 2008 ↗</a> identifica a CC.OO., ANPE-A, CSI-CSIF y FETE-UGT como firmantes de un acuerdo pactado en la Mesa Sectorial. El <a href="https://www.juntadeandalucia.es/boja/2011/192/15" target="_blank" rel="noopener noreferrer">BOJA de 2011 ↗</a> documenta a esos cuatro y a USTEA en un pacto de Mesa Sectorial; una <a href="https://www.juntadeandalucia.es/presidencia/portavoz/educacion/184565/JuntadeAndalucia/ConsejodeGobierno" target="_blank" rel="noopener noreferrer">nota oficial de la Junta ↗</a> enumera hoy CSIF, ANPE, USTEA, CCOO y UGT. Estas fuentes acreditan su presencia en esas fechas, no una composición continua para cada elección. Los acuerdos de 2003 y 2005 que mencionan a CEMSATSE y SADI se refieren a materias o ámbitos específicos y no los identifican como miembros de la Mesa Sectorial; no se usan como prueba de pertenencia. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-14115#a31" target="_blank" rel="noopener noreferrer">artículo 31 de la Ley 9/1987 ↗</a> y los <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a33" target="_blank" rel="noopener noreferrer">artículos 33 y 35 del TREBEP ↗</a> recogen legitimación sindical por más de una vía.</p>
+          <p class="scope-sources">Delegados provisionales: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2026 ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">ANPE 2022 ↗</a>. Votos: <a href="https://cgtaeducacion.org/analisis-de-los-resultados-electorales-2026-fase-cgt-a/" target="_blank" rel="noopener noreferrer">CGT-A 2026 ↗</a> · <a href="https://educacion.ustea.org/wp-content/uploads/2022/12/datosprovinciales-1.pdf" target="_blank" rel="noopener noreferrer">USTEA 2022 ↗</a>. Candidaturas: <a href="https://cgtaeducacion.org/candidaturas-para-las-elecciones-sindicales-docentes-de-cgt-2022/" target="_blank" rel="noopener noreferrer">CGT 2022 ↗</a>. Constitución posterior a 2022: <a href="https://www.juntadeandalucia.es/boja/2025/182/33" target="_blank" rel="noopener noreferrer">SADIA ↗</a> · <a href="https://www.juntadeandalucia.es/boja/2026/82/42" target="_blank" rel="noopener noreferrer">CELE ↗</a>.</p>
+          <p class="scope-sources">Delegados 2018: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_delegados_2018_t1543965599_1_1.pdf" target="_blank" rel="noopener noreferrer">reparto provisional de ANPE ↗</a> y <a href="https://www.csif.es/uploads/articulo/archivosAdjuntos/65c74b86c1b24.pdf" target="_blank" rel="noopener noreferrer">tabla de CSIF ↗</a>. Ambas suman 372, pero discrepan: ANPE atribuye 67 delegados a ANPE y 63 a USTEA; CSIF, 68 y 62 respectivamente. Se conserva la serie de ANPE. ANPE agrupa ocho delegados en «Otros» y menciona DxP en Almería y SIEP en Córdoba: se atribuyen los cinco de Almería y los tres de Córdoba respectivamente y se infieren sus totales autonómicos, pues agotan ese grupo. <a href="https://www.ideal.es/almeria/almeria/csif-gana-tercera-20181206225034-ntvo.html" target="_blank" rel="noopener noreferrer">Ideal confirma cinco para DxP en Almería ↗</a>. La noticia afirma que era su primera participación, pero el recuento provisional de Almería de 2014 ya incluye votos para DxP.</p>
+          <p class="scope-sources">Delegados 2006 y 2010: <a href="https://www.ccoo.es/3cc64a148e675d11fc198b724223aad7000063.pdf" target="_blank" rel="noopener noreferrer">informe de CCOO (PDF) ↗</a> y <a href="https://documentos.anpe.es/docs/revistas/anpe_538_t1506962115_20_b.pdf" target="_blank" rel="noopener noreferrer">tablas de ANPE (PDF) ↗</a>. En 2006 se muestran los seis sindicatos actuales y SADI (histórico) con cifras identificables en CCOO; el total 326 suma sus ocho categorías, incluido «Otros» (30), no atribuido a sindicatos concretos. STEs corresponde a USTEA. Para 2010 se usan el total y el desglose de los cinco sindicatos principales de ANPE (360; provincias incluidas); CGT (16) se toma del cuadro provincial de CCOO. Las fuentes discrepan: ANPE da 46 a UGT y 360 en total, mientras CCOO da 45 a UGT y sus ocho categorías suman 362 (en Almería, 39 en ANPE y 41 en CCOO). CCOO identifica además SADI (4) y «Otros» (36); su dato autonómico de SADI se mantiene separado de SADIA, pero no se combina con el reparto provincial de ANPE, que no cuadra con las provincias de CCOO. No se reparte el grupo «Otros» de ANPE (53) entre candidaturas no verificadas. CCOO cifra a CSIF en 90 en 2010; su <a href="https://www.csif.es/es/articulo/andalucia/educacion/39418" target="_blank" rel="noopener noreferrer">nota de 2018 ↗</a> infiere 91 al decir que obtuvo doce más que en 2010. Para 2014, las sumas autonómicas de STEs-i son 356 en 2014 y 360 en 2010; «Otros» agrupa 55 y 52 delegados, sin atribución individual. Las cifras provinciales de 2014 proceden de <a href="https://actualidadeducativa.es/wp-content/uploads/2015/03/DATOS-ELECCIONES-SINDICALES-E.-PUBLICA.pdf" target="_blank" rel="noopener noreferrer">otra fuente ↗</a>, cuyos totales suman 347, no 356. <a href="https://www.europapress.es/andalucia/noticia-csif-gana-tercera-vez-consecutiva-elecciones-sindicales-ensenanza-publica-andalucia-20181204231831.html" target="_blank" rel="noopener noreferrer">Europa Press también sitúa a CSIF en 91 en 2010 ↗</a>.</p>
+          <p class="scope-sources">Delegados 1998/1999: <a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/anuario/anuario03/pub/anuario03cap18.pdf" target="_blank" rel="noopener noreferrer">Anuario Estadístico de Andalucía 2003, cuadro 18.1.17 (PDF) ↗</a>, columna «Personal docente no universitario». La fuente da ANPE 62, CCOO 73, CGT 18, CSI-CSIF 58, USTEA 43 y UGT 44; la suma identificada es 298, no un total impreso. CSI-CSIF se muestra como CSIF para continuidad de la serie. No hay desglose provincial. El Anuario también registra 77.541 electores y 58,84 % de participación, junto a 43.924 votos a candidaturas y 1.435 en blanco; la suma de estos últimos (45.359) queda 266 por debajo de los aproximadamente 45.625 votos que implicaría el porcentaje. Se conserva la participación publicada y no se infiere un total de votantes. La tabla separada siguiente transcribe porcentajes de votos a candidaturas (no porcentajes de delegados); para CEMSATSE el Anuario publica un guion en «Nº representantes», que no se convierte aquí en cero. No se incorporan las tablas de la Consejería de Empleo: la 8 acumula representantes por actividad y provincia durante 2001–2004, no una elección docente de 2001 o 2004; la 9 ofrece una serie anual del conjunto de sectores. ANPE aparece en la columna L, que significa Administración Pública, Defensa y Seguridad Social Obligatoria; M es Educación, pero no separa al personal docente público no universitario. <a href="https://www.juntadeandalucia.es/export/drupaljda/10_83_1.pdf" target="_blank" rel="noopener noreferrer">Estadísticas de elecciones a representantes de trabajadores de Andalucía, año 2004 (PDF) ↗</a>.</p>
+          <div class="table-scroll" role="region" aria-label="Votos y representantes docentes en 1998/99" tabindex="0">
+            <table class="trend-vote-table">
+              <caption>1998/99 · Personal docente no universitario: voto y representación son magnitudes distintas</caption>
+              <thead><tr><th scope="col">Organización</th><th scope="col">% de votos a candidaturas</th><th scope="col">Representantes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ANPE</th><td>19,91 %</td><td>62</td></tr>
+                <tr><th scope="row">CCOO</th><td>22,74 %</td><td>73</td></tr>
+                <tr><th scope="row">CEMSATSE</th><td>0,51 %</td><td>—</td></tr>
+                <tr><th scope="row">CGT</th><td>6,76 %</td><td>18</td></tr>
+                <tr><th scope="row">CSI-CSIF</th><td>18,32 %</td><td>58</td></tr>
+                <tr><th scope="row">USTEA</th><td>13,41 %</td><td>43</td></tr>
+                <tr><th scope="row">UGT</th><td>14,80 %</td><td>44</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scope-sources" id="almeria-2014-source" hidden>Almería 2014: <a href="https://drive.google.com/file/d/0ByIQa5NkW_gwWEI4ZVlEN3BEb0E/view?resourcekey=0-ZCnTbB3NhrTIMPFE-aj5RA" target="_blank" rel="noopener noreferrer">recuento provisional por mesas facilitado ↗</a>: 3 867 votos emitidos y censo de 9 319 (41,50 %). El documento advierte posibles errores y recoge estimaciones alternativas de 470 votos para DxP y 206 para APIA, frente a los totales de 479 y 220 usados aquí. Los delegados de los cinco sindicatos desglosados y el total de 34 proceden de <a href="https://actualidadeducativa.es/wp-content/uploads/2015/03/DATOS-ELECCIONES-SINDICALES-E.-PUBLICA.pdf" target="_blank" rel="noopener noreferrer">esta otra tabla ↗</a>; los dos restantes figuran como «Otros».</p>
+          <p class="scope-sources">No hemos localizado listas oficiales completas de candidaturas de 2022 ni 2026 para ninguna de las ocho provincias; las fuentes disponibles son parciales. Solo marcamos como no presentados a SADIA y CELE antes de 2026, constituidos después.</p>
+        </details>
+      </div>
+    </section>
     <section class="card" id="participation" style="margin-top:20px" aria-labelledby="participation-title">
       <h2 id="participation-title">Participación</h2>
       <p class="sub"><strong>1998/99: 58,84 %</strong> (77 541 electores) · <strong>2022: 42,96 %</strong> (48 891 votos emitidos de 113 802 electores), según las fuentes citadas. En 2026 todavía falta el dato autonómico confirmado.</p>
@@ -508,6 +541,7 @@
     const formatPct = value => value.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
     const pactNames = ["CSIF", "ANPE", "USTEA", "CCOO", "UGT"];
     const pactUnions = pactNames.map(name => election.unions.find(item => item.name === name));
+    const trendUnions = [...pactUnions, election.unions.find(item => item.name === "SADI")].filter(Boolean);
     const outsidePact = election.unions.filter(item => !pactNames.includes(item.name));
     const pactList = document.getElementById("pact-list");
     const pactBar = document.getElementById("pact-bar");
@@ -762,25 +796,104 @@
       }
       dialogOpener?.focus();
     });
+    const trendSvg = document.getElementById("trend-chart");
+    const trendTooltip = document.getElementById("trend-tooltip");
+    const trendChartWrap = document.querySelector(".trend-chart-wrap");
+    let hoveredTrendTarget = null;
+    let focusedTrendTarget = null;
+    let pinnedTrendTarget = null;
+    function findTrendTarget(target) {
+      return target instanceof Element ? target.closest(".trend-point, .trend-line") : null;
+    }
+    function updateTrendTooltip(clientX = null, clientY = null) {
+      const target = focusedTrendTarget || hoveredTrendTarget || pinnedTrendTarget;
+      if (!target) {
+        trendTooltip.hidden = true;
+        return;
+      }
+      trendTooltip.textContent = target.dataset.tooltip;
+      trendTooltip.hidden = false;
+      const wrapRect = trendChartWrap.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const x = clientX === null ? targetRect.left + targetRect.width / 2 - wrapRect.left : clientX - wrapRect.left;
+      const y = clientY === null ? targetRect.top + targetRect.height / 2 - wrapRect.top : clientY - wrapRect.top;
+      const tooltipRect = trendTooltip.getBoundingClientRect();
+      const horizontalLimit = Math.max(8, (wrapRect.width - tooltipRect.width) / 2);
+      trendTooltip.style.left = `${Math.max(horizontalLimit, Math.min(wrapRect.width - horizontalLimit, x))}px`;
+      trendTooltip.style.top = `${Math.max(8, Math.min(wrapRect.height - 8, y))}px`;
+      trendTooltip.dataset.placement = y < tooltipRect.height + 18 ? "below" : "above";
+    }
+    trendSvg.addEventListener("pointerover", event => {
+      if (event.pointerType === "touch") return;
+      const target = findTrendTarget(event.target);
+      if (!target) return;
+      hoveredTrendTarget = target;
+      updateTrendTooltip(event.clientX, event.clientY);
+    });
+    trendSvg.addEventListener("pointerout", event => {
+      if (event.pointerType === "touch") return;
+      const target = findTrendTarget(event.target);
+      const nextTarget = findTrendTarget(event.relatedTarget);
+      if (!target || target === nextTarget || nextTarget) return;
+      if (hoveredTrendTarget === target) hoveredTrendTarget = null;
+      updateTrendTooltip();
+    });
+    trendSvg.addEventListener("focusin", event => {
+      focusedTrendTarget = findTrendTarget(event.target);
+      if (focusedTrendTarget) updateTrendTooltip();
+    });
+    trendSvg.addEventListener("focusout", event => {
+      const target = findTrendTarget(event.target);
+      if (target && focusedTrendTarget === target) focusedTrendTarget = null;
+      updateTrendTooltip();
+    });
+    trendSvg.addEventListener("pointerup", event => {
+      if (event.pointerType !== "touch") return;
+      pinnedTrendTarget = findTrendTarget(event.target);
+      updateTrendTooltip(event.clientX, event.clientY);
+    });
+    trendSvg.addEventListener("keydown", event => {
+      const target = findTrendTarget(event.target);
+      if (event.key === "Escape") {
+        pinnedTrendTarget = null;
+        updateTrendTooltip();
+        return;
+      }
+      if (target && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        pinnedTrendTarget = target;
+        updateTrendTooltip();
+      }
+    });
+    document.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch" || trendSvg.contains(event.target)) return;
+      pinnedTrendTarget = null;
+      updateTrendTooltip();
+    });
+    window.addEventListener("resize", () => {
+      if (!trendTooltip.hidden) updateTrendTooltip();
+    });
     function renderTrend() {
       const scope = scopeSelect.value;
-      const selectedYear = yearSelect.value;
       const years = ["1998", "2006", "2010", "2014", "2018", "2022", "2026"];
-      const styles = ["", "12 5", "3 4", "12 4 3 4", "20 5"];
-      const series = pactUnions.filter(item => delegatesForYear(item, scope, selectedYear) !== null).map((item, index) => ({
+      const styles = ["", "12 5", "3 4", "12 4 3 4", "20 5", "2 4"];
+      const series = trendUnions.map((item, index) => ({
         item, dash: styles[index], values: years.map(year => didNotRun(item, year) ? null : delegatesForYear(item, scope, year))
-      }));
+      })).filter(({ values }) => values.some(value => value !== null));
       const ceiling = Math.max(4, Math.ceil(Math.max(0, ...series.flatMap(({ values }) => values.filter(value => value !== null))) / 4) * 4);
       const scopeLabel = scope === "andalucia" ? "Andalucía" : provinces[scope];
-      document.getElementById("trend-selection").textContent = series.length
-        ? `Cinco integrantes actuales de la Mesa Sectorial, con resultados en ${scopeLabel}; no se presupone que integraran las mesas de elecciones anteriores.`
-        : `Sin datos de delegados de los integrantes actuales de la Mesa Sectorial en ${scopeLabel} en ${yearLabel(selectedYear)}.`;
-      document.getElementById("trend-legend").innerHTML = series.map(({ item, dash }) =>
-        `<li title="${unionName(item)}"><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="0" x2="30" y1="6" y2="6" stroke="${item.color}" stroke-width="3" stroke-dasharray="${dash}"/></svg>${item.name}</li>`).join("");
-      const chart = document.getElementById("trend-chart");
-      chart.hidden = !series.length;
-      document.querySelector(".trend-table").hidden = !series.length;
-      let markup = `<title id="trend-chart-title">Evolución de los sindicatos de la Mesa Sectorial actual en ${scopeLabel}</title><desc id="trend-chart-description">Serie histórica de CSIF, ANPE, USTEA, CCOO y UGT, integrantes actuales de la Mesa Sectorial. Esto no implica que la composición de las mesas anteriores fuera la misma. Los valores detallados figuran en la tabla siguiente.</desc>`;
+      const description = document.getElementById("trend-description");
+      description.textContent = `Se muestran CSIF, ANPE, USTEA, CCOO y UGT: en 2008 hay documentación de cuatro miembros, y en 2011 USTEA aparece junto a ellos; no se puede reconstruir cada composición electoral. Se añade SADI con línea discontinua como estimación de posible legitimidad en 2006 por superar el 10 %, no como pertenencia acreditada. Ámbito mostrado: ${scopeLabel}.`;
+      document.getElementById("trend-table-caption").textContent = `${scopeLabel} · delegados por año. «No se presentó» y «Sin datos» conservan significados distintos.`;
+      document.getElementById("trend-legend").innerHTML = series.map(({ item, dash }) => {
+        const label = item.name === "SADI" ? "SADI · estimación 2006" : item.name;
+        return `<li title="${unionName(item)}"><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="0" x2="30" y1="6" y2="6" stroke="${item.color}" stroke-width="3" stroke-dasharray="${dash}"/></svg><span>${label}</span></li>`;
+      }).join("");
+      hoveredTrendTarget = null;
+      focusedTrendTarget = null;
+      pinnedTrendTarget = null;
+      trendTooltip.hidden = true;
+      let markup = `<title id="trend-chart-title">Evolución de delegados de sindicatos con presencia documentada en la Mesa Sectorial en ${scopeLabel}</title><desc id="trend-chart-description">Gráfico de delegados de CSIF, ANPE, USTEA, CCOO y UGT, y una estimación separada para SADI en 2006. Pasa el cursor por una línea o punto, toca un punto o usa el teclado para identificar la serie y leer cada valor.</desc>`;
       const chartX = year => 68 + ((year === "1998" ? 1998.5 : Number(year)) - 1998.5) / (2026 - 1998.5) * 510;
       for (let i = 0; i <= 4; i++) {
         const y = 216 - i * 48;
@@ -798,15 +911,17 @@
           const y = 216 - value / ceiling * 192;
           path += `${index > 0 && values[index - 1] !== null ? "L" : "M"}${x} ${y} `;
         });
-        markup += `<path d="${path}" fill="none" stroke="${item.color}" stroke-width="3" stroke-dasharray="${dash}"/>`;
+        const lineLabel = `${unionName(item)}. Serie de delegados; selecciona un punto para ver un valor exacto.`;
+        markup += `<path class="trend-line" d="${path}" stroke="${item.color}" stroke-dasharray="${dash}" tabindex="0" role="button" aria-label="${lineLabel}" aria-describedby="trend-tooltip" data-tooltip="${lineLabel}"><title>${lineLabel}</title></path>`;
         values.forEach((value, index) => {
           if (value === null) return;
           const x = chartX(years[index]);
           const y = 216 - value / ceiling * 192;
-          markup += `<circle class="trend-point" cx="${x}" cy="${y}" r="5" fill="${item.color}"><title>${unionName(item)} · ${yearLabel(years[index])}: ${value} delegados</title></circle>`;
+          const pointLabel = `${unionName(item)} · ${scopeLabel} · ${yearLabel(years[index])}: ${formatNumber(value)} delegados.`;
+          markup += `<circle class="trend-point" cx="${x}" cy="${y}" r="12" tabindex="0" role="button" aria-label="${pointLabel}" aria-describedby="trend-tooltip" data-tooltip="${pointLabel}"><title>${pointLabel}</title></circle><circle class="trend-point-marker" cx="${x}" cy="${y}" r="5" fill="${item.color}" aria-hidden="true"/>`;
         });
       });
-      chart.innerHTML = markup;
+      trendSvg.innerHTML = markup;
       document.getElementById("trend-values").innerHTML = series.map(({ item, values }) =>
         `<tr><th scope="row" title="${unionName(item)}">${item.name}</th>${values.map((value, index) => `<td>${didNotRun(item, years[index]) ? "No se presentó" : value === null ? "Sin datos" : formatNumber(value)}</td>`).join("")}</tr>`).join("");
     }
