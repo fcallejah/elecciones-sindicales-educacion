@@ -118,6 +118,37 @@
     .pact-note{margin-top:5px;font-size:11px;line-height:1.45}
     .pactometer details{margin-top:12px}
     @media(max-width:450px){#mesa.card{padding:14px}#mesa .section-title{grid-template-columns:44px minmax(0,1fr)}#mesa .section-title .pill{grid-column:2;justify-self:start}.table-scene{grid-template-columns:1fr;padding:8px}.admin,.meeting{grid-column:1}.meeting{min-height:36px}.union{justify-content:center}.union img{width:22px;height:22px}}
+    .dashboard{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+    .dashboard>*{min-width:0}
+    .dashboard #resultados{grid-column:1/-1}
+    .summary-cards{grid-template-columns:1fr;gap:6px}
+    .summary-heading,.summary-cards .small-note{grid-column:1}
+    @media(min-width:1200px){.dashboard.layout-columns #resultados{grid-column:auto}}
+    @media(max-width:1199px){.view-control{display:none}}
+    @media(max-width:600px){
+      .dashboard{gap:8px}
+      #mesa.card{padding:8px}
+      #mesa .section-title{gap:2px;grid-template-columns:44px minmax(0,1fr)}
+      #mesa .section-title h2{font-size:14px;overflow-wrap:anywhere}
+      #mesa .section-title .pill{grid-column:1/-1;justify-self:center;white-space:normal;text-align:center;padding:3px 6px;font-size:9px}
+      .table-scene{gap:4px;margin-top:6px;padding:4px}
+      .admin{gap:3px;padding:4px;font-size:9px;line-height:1.2}
+      .admin img{width:20px;height:20px}
+      .meeting{min-height:26px;padding:3px;font-size:9px;letter-spacing:0}
+      .unions{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+      .union{min-height:44px;padding:2px;gap:2px;font-size:9px}
+      .union img{width:16px;height:16px}
+      .pact-result{padding:6px 3px}
+      .pact-result output{font-size:12px;line-height:1.2}
+      .pact-bar{height:8px;margin-bottom:4px}
+      .pact-note{font-size:10px;line-height:1.25}
+      .pactometer details{margin-top:6px}
+      .pactometer details summary{font-size:11px;line-height:1.25}
+      .summary-card{padding:7px 5px}
+      .summary-card h3,.summary-card p{font-size:10px;line-height:1.25}
+      .summary-card strong{font-size:17px}
+      .summary-cards .small-note{margin-top:4px;font-size:10px;line-height:1.35}
+    }
   </style>
 </head>
 <body>
@@ -144,7 +175,7 @@
             </div>
           </div>
           <details>
-            <summary>Qué dicen las normas y qué falta por confirmar</summary>
+            <summary>Normas y aclaraciones</summary>
             <p id="pact-denominator"></p>
             <p>Datos provisionales de ANPE: <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2026_t1796809391_1_1.pdf" target="_blank" rel="noopener noreferrer">2026 ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_provisional_delegados_2022_t1669932603_1_1.pdf" target="_blank" rel="noopener noreferrer">2022 ↗</a> · <a href="https://anpeandalucia.es/openFile.php?link=notices/att/1/distribucion_delegados_2018_t1543965599_1_1.pdf" target="_blank" rel="noopener noreferrer">2018 ↗</a>, pendientes de confirmación oficial; otras fuentes ofrecen cifras distintas. <a href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/areas/comunicacion-social/identidad-corporat-jda/paginas/guia-basica-id-corporativa.html" target="_blank" rel="noopener noreferrer">Identidad gráfica de la Junta ↗</a>.</p>
             <p>La legitimación para participar no depende solo del 10 % del sector: también cuenta la mayor representatividad sindical en otros ámbitos (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a33" target="_blank" rel="noopener noreferrer">TREBEP, art. 33 ↗</a>; <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-16660#asexto" target="_blank" rel="noopener noreferrer">LOLS, arts. 6 y 7 ↗</a>).</p>
